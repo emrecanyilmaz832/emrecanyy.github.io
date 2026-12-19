@@ -1,0 +1,24 @@
+
+body
+{
+    margin: 0;
+    font-family: Arial;
+    text-align: center;
+h1 {
+    font-size: 60px;
+    text-align: center;
+     
+}
+}
+    .menu a {
+    text-decoration: none;
+    background: #333;
+    color: white;
+    padding: 12px 25px;
+}
+
+iframe {
+    width: 90%;
+    height: 500px;
+    border: 2px solid black;
+}
