@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>Emrecan Yılmaz</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+    :root {
+      --accent: #45e3cb;
+      --purple: #a78bfa;
+    }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 85% 8%, #30234e 0, transparent 32%), #0c1224;
+      color: #e8edf9;
+      font: 16px/1.7 system-ui, sans-serif;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      background: #11192ed9;
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid #ffffff16;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 7%;
+      z-index: 5;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    nav a {
+      color: #c8d3e9;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+    nav a:hover {
+      color: var(--accent);
+    }
+    .logo {
+      font-weight: 800;
+      color: var(--accent);
+    }
+    section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 65px 24px;
+    }
+    section:not(.hero) {
+      border-top: 1px solid #ffffff12;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      align-items: center;
+      gap: 40px;
+      min-height: 75vh;
+    }
+    .hero-art {
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid #a78bfa66;
+      border-radius: 32px;
+      background: linear-gradient(145deg, #292341, #152b3b);
+      box-shadow: 0 24px 80px #0005;
+    }
+    .hero-art strong {
+      font-size: clamp(60px, 12vw, 150px);
+      color: var(--accent);
+      letter-spacing: -8px;
+    }
+    h1 {
+      font-size: clamp(38px, 7vw, 76px);
+      line-height: 1.1;
+      margin: 15px 0;
+    }
+    h1 span {
+      color: var(--purple);
+    }
+    h2 {
+      font-size: 32px;
+      border-left: 4px solid var(--accent);
+      padding-left: 15px;
+    }
+    p {
+      color: #aebbd2;
+    }
+    .btn, button {
+      display: inline-block;
+      background: var(--accent);
+      color: #0c1224;
+      padding: 12px 22px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 0;
+      cursor: pointer;
+    }
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    .btn:hover, button:hover {
+      filter: brightness(1.12);
+    }
+    .secondary {
+      background: #292341;
+      color: #ddd0ff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: linear-gradient(145deg, #1b2540, #121a30);
+      border: 1px solid #293650;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px #0002;
+      transition: transform .2s, border-color .2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--purple);
+    }
+    #cards .card {
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+    }
+    #cards details {
+      margin-top: auto;
+    }
+    .num {
+      color: var(--accent);
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+    .tags {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+    .tags span {
+      background: #292341;
+      padding: 22px;
+      border-radius: 8px;
+      border: 1px solid #a78bfa33;
+      color: #ddd0ff;
+      text-align: center;
+      font-weight: 700;
+    }
+    .tags span::before {
+      content: '◇';
+      display: block;
+      color: var(--accent);
+      font-size: 26px;
+    }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 24px;
+    }
+    .contact-layout a {
+      overflow-wrap: anywhere;
+    }
+    input, textarea {
+      width: 100%;
+      background: #0c1224;
+      color: white;
+      border: 1px solid #39455f;
+      border-radius: 8px;
+      padding: 12px;
+      margin: 6px 0 16px;
+      font: inherit;
+    }
+    input:focus, textarea:focus {
+      outline: 2px solid var(--accent);
+    }
+    footer {
+      text-align: center;
+      padding: 25px;
+      border-top: 1px solid #293650;
+      color: #aebbd2;
+    }
+    a {
+      color: var(--accent);
+    }
+    details {
+      margin-top: 12px;
+    }
+    summary {
+      cursor: pointer;
+      color: var(--accent);
+    }
+    @media (max-width: 700px) {
+      .hero, .contact-layout {
+        grid-template-columns: 1fr;
+      }
+      .hero-art {
+        max-width: 260px;
+        width: 100%;
+      }
+    }
+    @media (max-width: 600px) {
+      nav a {
+        font-size: 13px;
+        margin: 0 4px;
+      }
+      section {
+        padding: 40px 20px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="logo" href="#anasayfa">EY</a>
+    <div>
+      <a href="#anasayfa">Ana Sayfa</a>
+      <a href="#hakkimda">Hakkımda</a>
+      <a href="#yetenekler">Yetenekler</a>
+    <a href="#projeler">Projeler</a>
+      <a href="#iletisim">İletişim</a>
+    </div>
+  </nav>
+
+  <section class="hero" id="anasayfa">
+    <div>
+      <h1>
+        Merhaba, ben<br/>
+        <span>Emrecan Yılmaz.</span>
+      </h1>
+      <p>Web tasarımı ve yazılım çalışmalarım.</p>
+      <div>
+        <a class="btn" href="#projeler">Projeleri incele</a>
+        <a class="btn secondary" href="#iletisim">İletişim</a>
+      </div>
+    </div>
+    <div aria-hidden="true" class="hero-art">
+      <strong>EY</strong>
+    </div>
+  </section>
+
+  <section id="hakkimda">
+    <h2>Hakkımda</h2>
+    <div class="card">
+      <h3>Emrecan Yılmaz</h3>
+      <p>Bu site, web tasarımı çalışmalarımı paylaşmak için hazırlandı.</p>
+      <a href="mailto:emre.can.yilmaz.832@gmail.com">emre.can.yilmaz.832@gmail.com</a>
+    </div>
+  </section>
+
+  <section id="yetenekler">
+    <h2>Yetenekler</h2>
+    <div class="tags">
+      <span>HTML</span>
+      <span>CSS</span>
+      <span>Bootstrap</span>
+      <span>Word</span>
+      <span>PowerPoint</span>
+      <span>Excel</span>
+      <span>C#</span>
+      <span>SQL</span>
+      <span>Git</span>
+    </div>
+  </section>
+
+  <section id="projeler">
+    <h2>Projelerim</h2>
+    <div class="grid" id="cards"></div>
+  </section>
+
+  <section id="iletisim">
+    <h2>İletişim</h2>
+    <div class="contact-layout">
+      <div class="card">
+        <div class="num">İLETİŞİM</div>
+        <h3>Bir mesaj bırakın.</h3>
+        <p>Projeler ve çalışmalar hakkında iletişime geçebilirsiniz.</p>
+        <a href="mailto:emre.can.yilmaz.832@gmail.com">emre.can.yilmaz.832@gmail.com</a>
+      </div>
+      <div class="card">
+        <form id="contact">
+          <label>
+            Ad Soyad
+            <input name="ad" required/>
+          </label>
+          <label>
+            E-posta
+            <input name="email" required type="email"/>
+          </label>
+          <label>
+            Mesajınız
+            <textarea name="mesaj" required rows="5"></textarea>
+          </label>
+          <label style="display:block;margin-bottom:15px">
+            <input name="kopya" style="width:auto" type="checkbox"/>
+            Mesajın bir kopyasını bana gönder (CC)
+          </label>
+          <button type="submit">Gönder</button>
+        </form>
+        <p>Form, cihazınızın e-posta uygulamasını açar.</p>
+        <a href="mailto:emre.can.yilmaz.832@gmail.com">emre.can.yilmaz.832@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 Emrecan Yılmaz</footer>
+
+  <script>
+    const projects = [
+      { week: 1, title: 'Kediler', file: '', desc: 'Proje dosyası henüz eklenmedi.' },
+      { week: 2, title: 'Önemli Kelimeler', file: '', desc: 'Proje dosyası henüz eklenmedi.' },
+      { week: 2, title: 'HTML Etiketleri', file: '', desc: 'Proje dosyası henüz eklenmedi.' },
+      { week: 3, title: 'Linkler', file: '', desc: 'Proje dosyası henüz eklenmedi.' },
+      { week: 4, title: 'CSS', file: '', desc: 'Proje dosyası henüz eklenmedi.' },
+      { week: 4, title: 'Internet Explorer Rekor Kırdı', file: '', desc: 'Style etiketi ve metin biçimlendirme alıştırması.' },
+      { week: 5, title: 'CSS Seçiciler', file: '', desc: 'Proje dosyası henüz eklenmedi.' },
+      { week: 5, title: 'Sayfalar ve CSS Uygulaması', file: '', desc: 'Fiyat performans laptoplar ve iframe uygulaması.' },
+      { week: 6, title: 'Dikey menülü site', file: '', desc: 'Proje dosyası henüz eklenmedi.' },
+      { week: 7, title: 'Yatay menülü site', file: '', desc: 'Proje dosyası henüz eklenmedi.' },
+      { week: 9, title: 'Bootstrap Sitesi', file: '', desc: 'Bootstrap 5.3.8 ile Türkiye Kuş Türleri sitesi.' },
+      { week: 9, title: 'Bootstrap ürün tanıtım', file: '/projeler/index.html', desc: 'Nova Watch X1 ürün tanıtım sitesi.' },
+      { week: 10, title: 'Bootstrap Programlama Kulübü', file: '', desc: 'Proje dosyası henüz eklenmedi.' }
+    ];
+
+    const container = document.querySelector('#cards');
+
+    projects.forEach((p, i) => {
+      const a = document.createElement('article');
+      a.className = 'card';
+      const linkHtml = p.file
+        ? `<a class="btn btn-sm" href="${p.file}" target="_blank">Projeyi Aç</a>`
+        : '';
+      a.innerHTML = `
+        <div class="num">HAFTA ${p.week} · ${String(i + 1).padStart(2, '0')}</div>
+        <h3>${p.title}</h3>
+        <details>
+          <summary>Detay</summary>
+          <p>${p.desc}</p>
+          ${linkHtml}
+        </details>
+      `;
+      container.append(a);
+    });
+
+    document.querySelector('#contact').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      location.href =
+        'mailto:emre.can.yilmaz.832@gmail.com?subject=' +
+        encodeURIComponent('İletişim: ' + f.get('ad')) +
+        '&body=' +
+        encodeURIComponent(f.get('mesaj') + '\n\nGönderen: ' + f.get('email')) +
+        (f.has('kopya') ? '&cc=' + encodeURIComponent(f.get('email')) : '');
+    });
+  </script>
+</body>
+</html>
