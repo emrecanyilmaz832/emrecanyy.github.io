@@ -1,358 +1,224 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kişisel Portfolyom</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yazılım ve İnternet Jargonu — Hafta 2</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-hover: #192540;
+      --border: #243252;
+      --accent: #2dd4bf;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
 
-  
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f8f9fa;
-           
-        }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 40px 20px 80px;
+    }
 
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
 
-        .nav-link {
-            color: white;
-          
-        }
+    header {
+      margin-bottom: 32px;
+      border-left: 4px solid var(--accent);
+      padding-left: 18px;
+    }
 
-        .nav-link:hover {
-    
-        }
+    .badge {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
 
-       
-        
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
 
-   
-        section {
-            padding: 75px 0;
-        }
+    header p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
 
-        .section-title {
-            text-align: center;
-            margin-bottom: 40px;
-            font-weight: bold;
-          
-        }
+    .search-box {
+      margin-bottom: 24px;
+    }
 
-      
-        .about-text {
-            font-size: 17px;
-            
-        }
+    .search-box input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
 
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
 
-        .skill-box {
-            background-color: white;
-            padding: 25px;
-          
-            text-align: center;
-          
-            
-        }
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
 
+    .item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
 
-        .skill-box h5 {
-            
-            font-weight: bold;
-        }
+    .item:hover {
+      border-color: var(--accent);
+      background: var(--card-hover);
+      transform: translateX(4px);
+    }
 
-     
-        .project-card {
-            border: none;
-            border-radius: 10px;
-          
-            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-            transition: 0.3s;
-        }
+    .term {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-        .project-card:hover {
-            transform: translateY(-7px);
-        }
+    .term-cat {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #cbd5e1;
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
 
-        .project-card img {
-            height: 200px;
-            object-fit: cover;
-        }
+    .desc {
+      font-size: 0.96rem;
+      color: var(--muted);
+    }
 
-        .contact {
-            background-color: #eaf2ff;
-        }
+    .back-link {
+      display: inline-block;
+      margin-top: 36px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
 
-        .form-control {
-            padding: 12px;
-            margin-bottom: 15px;
-        }
+    .back-link:hover {
+      text-decoration: underline;
+    }
 
-        
-     
-
-  
-        @media (max-width: 768px) {
-            .hero {
-                padding: 90px 15px;
-            }
-
-            .hero h1 {
-                font-size: 32px;
-            }
-
-            .nav-link {
-                margin-left: 0;
-            }
-        }
-    </style>
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 0;
+      display: none;
+    }
+  </style>
 </head>
-
 <body>
+  <div class="container">
+    <header>
+      <span class="badge">Hafta 2 · Önemli Kelimeler</span>
+      <h1>İnternet ve Yazılım Jargonu</h1>
+      <p>Web geliştirme, yazılım ve internet dünyasında en sık karşılaşılan önemli terimler ve ne anlama geldikleri.</p>
+    </header>
 
-
-<nav class="navbar navbar-expand-lg fixed-top">
-    <div class="container">
-
-        <a class="navbar-brand" href="#anasayfa">
-            Benim Portfolyom
-        </a>
-
-        <button class="navbar-toggler bg-light" type="button"
-            data-bs-toggle="collapse" data-bs-target="#menu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="menu">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item">
-                    <a class="nav-link" href="#anasayfa">Ana Sayfa</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#hakkimda">Hakkımda</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#yetenekler">Yeteneklerim</a>
-                </li>
-
-                class="nav-item">
-                    <a class="nav-link" href="#projeler">Projelerim</a>
-                
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#iletisim">İletişim</a>
-                </li>
-            </ul>
-        </div>
-
+    <div class="search-box">
+      <input type="text" id="search" placeholder="Terim veya açıklama ara... (ör: API, bug, cache, deploy)" />
     </div>
-</nav>
 
+    <div class="list" id="list"></div>
+    <div class="empty" id="empty">Aramana uygun terim bulunamadı.</div>
 
-<section class="hero" id="anasayfa">
-    <div class="container">
+    <a class="back-link" href="../../index.html">← Ana Portföye Dön</a>
+  </div>
 
-        <h1>Merhaba, Ben <span>Adınız Soyadınız</span></h1>
+  <script>
+    const terms = [
+      { term: 'Frontend (Önyüz)', cat: 'Web', desc: 'Bir web sitesinin veya uygulamanın kullanıcının ekranda gördüğü ve tıkladığı kısmıdır. HTML, CSS ve JavaScript ile yapılır.' },
+      { term: 'Backend (Arkayüz)', cat: 'Web', desc: 'Kullanıcının görmediği ama arka planda veritabanı, üyelik sistemi ve sunucu işlemlerini yürüten kısımdır.' },
+      { term: 'Full-Stack', cat: 'Web', desc: 'Hem frontend (önyüz) hem de backend (arkayüz) geliştirme işlerinin tamamını yapabilen kişidir.' },
+      { term: 'Bug (Hata)', cat: 'Yazılım', desc: 'Bir programın veya web sitesinin beklenmedik şekilde çalışmasına ya da çökmesine neden olan kod hatasıdır.' },
+      { term: 'Debug (Hata Ayıklama)', cat: 'Yazılım', desc: 'Koddaki bug (hata) kaynağını bulma ve düzeltme sürecidir.' },
+      { term: 'Responsive (Duyarlı Tasarım)', cat: 'Web', desc: 'Bir web sitesinin telefon, tablet ve bilgisayar ekranlarına göre otomatik olarak şekil alıp düzgün görünmesidir.' },
+      { term: 'Domain (Alan Adı)', cat: 'İnternet', desc: 'Bir web sitesinin internetteki adresidir (örneğin: google.com, emrecanyy.github.io).' },
+      { term: 'Hosting (Barındırma)', cat: 'İnternet', desc: 'Web sitene ait HTML, CSS ve resim dosyalarının 7/24 internete bağlı bir sunucuda saklanması hizmetidir.' },
+      { term: 'Cache (Önbellek)', cat: 'İnternet', desc: 'Tarayıcının sayfaları daha hızlı açmak için resimleri ve dosyaları geçici olarak hafızada tutmasıdır. Güncelleme görünmediğinde Ctrl+F5 ile temizlenir.' },
+      { term: 'API', cat: 'Yazılım', desc: 'İki farklı yazılımın birbiriyle konuşmasını ve veri alışverişi yapmasını sağlayan köprüdür (örneğin bir sitede hava durumunu göstermek).' },
+      { term: 'Git / Repository (Repo)', cat: 'Yazılım', desc: 'Kodların geçmişini takip etmeyi sağlayan sistemdir. Repo ise bir projenin tüm dosyalarının ve kayıtlarının durduğu klasördür.' },
+      { term: 'Commit', cat: 'Yazılım', desc: 'Kod üzerinde yaptığın değişiklikleri açıklayıcı bir notla Git deposuna kaydetme işlemidir.' },
+      { term: 'Deploy (Yayınlama)', cat: 'İnternet', desc: 'Hazırladığın web sitesini veya uygulamayı bilgisayardan alıp herkesin erişebileceği canlı internete yüklemektir.' },
+      { term: 'Framework / Library', cat: 'Yazılım', desc: 'Sıfırdan her şeyi yazmak yerine hazır kodlar ve yapılar sunarak işi hızlandıran araçlardır (örneğin Bootstrap).' },
+      { term: 'UI / UX', cat: 'Tasarım', desc: 'UI (User Interface) sitenin görsel tasarımı ve butonlarıdır. UX (User Experience) ise kullanıcının siteyi ne kadar rahat ve kolay kullandığıdır.' },
+      { term: 'URL', cat: 'İnternet', desc: 'İnternetteki bir sayfanın veya dosyanın tam adresidir (örneğin: https://site.com/projeler/index.html).' },
+      { term: 'HTTP / HTTPS', cat: 'İnternet', desc: 'Tarayıcı ile sunucu arasındaki iletişim protokolüdür. Sonundaki S harfi bağlantının şifreli ve güvenli olduğunu gösterir.' },
+      { term: '404 Hatası', cat: 'İnternet', desc: 'Tıklanan linkte veya yazılan adreste aranan sayfanın ya da dosyanın sunucuda bulunamadığını belirten hata kodudur.' },
+      { term: 'Open Source (Açık Kaynak)', cat: 'Yazılım', desc: 'Kaynak kodları herkese açık olan, dileyenin inceleyip geliştirebildiği veya kullanabildiği yazılımlardır.' },
+      { term: 'Refactoring (Rework)', cat: 'Yazılım', desc: 'Bir kodun veya projenin yaptığı işi bozmadan daha temiz, hızlı, düzenli ve kaliteli hale getirilmesidir.' }
+    ];
 
-        <h4 class="mt-3">Web Tasarım ve Yazılım Öğrencisiyim</h4>
+    const list = document.getElementById('list');
+    const empty = document.getElementById('empty');
+    const search = document.getElementById('search');
 
-        <p class="mt-4">
-            Yeni şeyler öğrenmeyi, tasarım yapmayı ve
-            kendimi yazılım alanında geliştirmeyi seviyorum.
-        </p>
+    function render(filter = '') {
+      const q = filter.toLowerCase().trim();
+      const filtered = terms.filter(item =>
+        item.term.toLowerCase().includes(q) ||
+        item.cat.toLowerCase().includes(q) ||
+        item.desc.toLowerCase().includes(q)
+      );
 
-        <a href="#hakkimda" class="btn btn-custom mt-3">
-            Beni Tanıyın
-        </a>
+      list.innerHTML = '';
+      empty.style.display = filtered.length === 0 ? 'block' : 'none';
 
-    </div>
-</section>
+      filtered.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'item';
+        el.innerHTML = `
+          <div class="term">${item.term} <span class="term-cat">${item.cat}</span></div>
+          <p class="desc">${item.desc}</p>
+        `;
+        list.appendChild(el);
+      });
+    }
 
-
-<section id="hakkimda">
-    <div class="container">
-
-        <h2 class="section-title">Hakkımda</h2>
-
-        <div class="row align-items-center">
-
-            <div class="col-md-5 text-center mb-4">
-                <img src="https://placehold.co/300x300/172554/ffffff?text=Benim+Fotografim"
-                    class="img-fluid rounded-circle"
-                    alt="Profil fotoğrafım"
-                    style="max-width: 280px;">
-            </div>
-
-            <div class="col-md-7">
-                <p class="about-text">
-                    Merhaba, ben Adınız Soyadınız. Web tasarım ve
-                    yazılım alanına ilgi duyuyorum.
-
-                    Kendimi geliştirmek için HTML, CSS, JavaScript
-                    ve Bootstrap gibi teknolojiler üzerinde çalışıyorum.
-
-                    Boş zamanlarımda yeni projeler yapmayı,
-                    araştırmayı ve farklı tasarımlar denemeyi seviyorum.
-
-                    Hedefim, yazılım alanında kendimi geliştirerek
-                    başarılı projelere imza atmaktır.
-                </p>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<section id="yetenekler" class="bg-light">
-    <div class="container">
-
-        <h2 class="section-title">Yeteneklerim</h2>
-
-        <div class="row g-4">
-
-            <div class="col-md-3 col-6">
-                <div class="skill-box">
-                    <h5>HTML5</h5>
-                    <p>Web sayfası oluşturma</p>
-                </div>
-            </div>
-
-            <div class="col-md-3 col-6">
-                <div class="skill-box">
-                    <h5>CSS3</h5>
-                    <p>Sayfa tasarımı ve stillendirme</p>
-                </div>
-            </div>
-
-            <div class="col-md-3 col-6">
-                <div class="skill-box">
-                    <h5>JavaScript</h5>
-                    <p>Web sayfasına etkileşim ekleme</p>
-                </div>
-            </div>
-
-            <div class="col-md-3 col-6">
-                <div class="skill-box">
-                    <h5>Bootstrap 5</h5>
-                    <p>Mobil uyumlu tasarımlar</p>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-
-<section id="projeler">
-    <div class="container">
-
-        <h2 class="section-title">Projelerim</h2>
-
-        <div class="row g-4">
-
-            <div class="col-md-4">
-                <div class="card project-card">
-
-                    <img src="https://placehold.co/600x400/1e3a8a/ffffff?text=Web+Tasarim"
-                        class="card-img-top" alt="Web tasarım projesi">
-
-                    <div class="card-body">
-                        <h5 class="card-title">Web Tasarım Projesi</h5>
-
-                        <p class="card-text">
-                            HTML ve CSS kullanarak hazırladığım
-                            örnek web tasarım çalışması.
-                        </p>
-
-                        <a href="#iletisim" class="btn btn-primary">
-                            Detaylı Bilgi
-                        </a>
-                    </div>
-
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="card project-card">
-
-                    <img src="https://placehold.co/600x400/0e7490/ffffff?text=Bootstrap"
-                        class="card-img-top" alt="Bootstrap projesi">
-
-                    <div class="card-body">
-                        <h5 class="card-title">Bootstrap Projesi</h5>
-
-                        <p class="card-text">
-                            Bootstrap kullanarak geliştirdiğim
-                            mobil uyumlu web sayfası.
-                        </p>
-
-                        <a href="#iletisim" class="btn btn-primary">
-                            Detaylı Bilgi
-                        </a>
-                    </div>
-
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="card project-card">
-
-                    <img src="https://placehold.co/600x400/334155/ffffff?text=JavaScript"
-                        class="card-img-top" alt="JavaScript projesi">
-
-
-                        <p class="card-text">
-                            JavaScript ile hazırladığım
-                            basit etkileşimli uygulama.
-                        </p>
-
-                        <a href="#iletisim" class="btn btn-primary">
-                            Detaylı Bilgi
-                        </a>
-                    </div>
-
-                
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- İletişim -->
-<section id="iletisim" class="contact">
-    <div class="container">
-
-        <h2 class="section-title">Benimle İletişime Geçin</h2>
-
-        <div class="row justify-content-center">
-
-            <div class="col-md-7">
-
-                <form id="contactForm">
-
-                    <textarea class="form-control" rows="5"
-                        placeholder="Mesajınız" required></textarea>
-
-                    <button type="submit" class="btn btn-primary w-100">
-                        Mesaj Gönder
-                    </button>
-
-                </form>
-
-            </div>
-
-        </div>
-    </div>
-</section>
-
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-
-
+    search.addEventListener('input', e => render(e.target.value));
+    render();
+  </script>
 </body>
 </html>
