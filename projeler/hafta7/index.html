@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Türkiye'nin Kuş Türleri — CSS Seçiciler Uygulaması</title>
+  <style>
+    /* Evrensel Seçici (*) */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Etiket Seçici (body) */
+    body {
+      background-color: #f0f7f4;
+      color: #1e293b;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      padding: 36px 20px 70px;
+    }
+
+    /* ID Seçici (#ana-kapsayici) */
+    #ana-kapsayici {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Etiket + ID Birleşik Seçici */
+    header#ust-bilgi {
+      background: linear-gradient(135deg, #065f46, #0d9488);
+      color: #ffffff;
+      padding: 34px 30px;
+      border-radius: 16px;
+      margin-bottom: 26px;
+      box-shadow: 0 8px 24px rgba(6, 95, 70, 0.18);
+    }
+
+    /* Gruplama Seçici (h1, h2) */
+    h1, h2 {
+      letter-spacing: -0.02em;
+    }
+
+    header#ust-bilgi h1 {
+      font-size: 2.2rem;
+      margin-bottom: 6px;
+    }
+
+    header#ust-bilgi p {
+      font-size: 1rem;
+      opacity: 0.92;
+    }
+
+    /* Class Seçici (.filtre-cubugu) */
+    .filtre-cubugu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    /* Çocuk Seçici (.filtre-cubugu > a) */
+    .filtre-cubugu > a {
+      text-decoration: none;
+      background-color: #ffffff;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    /* Sözde Sınıf (:hover) */
+    .filtre-cubugu > a:hover {
+      background-color: #065f46;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* Izgara Düzeni */
+    .kus-listesi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    /* Class Seçici (.kus-karti) */
+    .kus-karti {
+      background-color: #ffffff;
+      border: 1px solid #d1fae5;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .kus-karti:hover {
+      transform: translateY(-4px);
+      border-color: #10b981;
+      box-shadow: 0 12px 24px rgba(6, 95, 70, 0.14);
+    }
+
+    /* Torun Seçici (.kus-karti img) */
+    .kus-karti img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+      background-color: #e2e8f0;
+    }
+
+    .kart-icerik {
+      padding: 20px;
+    }
+
+    /* Torun Seçici (.kus-karti h2) */
+    .kus-karti h2 {
+      font-size: 1.35rem;
+      color: #064e3b;
+      margin-bottom: 4px;
+    }
+
+    .latin-ad {
+      display: block;
+      font-size: 0.85rem;
+      font-style: italic;
+      color: #64748b;
+      margin-bottom: 10px;
+    }
+
+    /* Çoklu Class Seçici */
+    .etiket {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .etiket.yirtici {
+      background-color: #fef2f2;
+      color: #b91c1c;
+    }
+
+    .etiket.sulak {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .etiket.gocmen {
+      background-color: #fefce8;
+      color: #a16207;
+    }
+
+    .etiket.gece {
+      background-color: #f3e8ff;
+      color: #6b21a8;
+    }
+
+    .kus-karti p {
+      color: #334155;
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+    }
+
+    /* Liste Seçici (.ozellikler li) */
+    .ozellikler {
+      list-style: none;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+      font-size: 0.87rem;
+      color: #475569;
+    }
+
+    .ozellikler li {
+      margin-bottom: 3px;
+    }
+
+    /* Sözde Öğe (::before) */
+    .ozellikler li::before {
+      content: "• ";
+      color: #0d9488;
+      font-weight: bold;
+    }
+
+    /* ID Seçicilerle Öne Çıkan Üst Çizgiler */
+    #flamingo-karti { border-top: 4px solid #ec4899; }
+    #kaya-kartali-karti { border-top: 4px solid #b91c1c; }
+    #leylek-karti { border-top: 4px solid #d97706; }
+    #pece-baykus-karti { border-top: 4px solid #7c3aed; }
+    #yali-capkini-karti { border-top: 4px solid #0284c7; }
+    #ekstra-karti { border-top: 4px solid #059669; }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    footer a {
+      color: #065f46;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="ana-kapsayici">
+
+    <header id="ust-bilgi">
+      <h1>Türkiye'nin Kuş Türleri</h1>
+      <p>CSS seçiciler (*, etiket, .class, #id, >, :hover, ::before, gruplama) kullanılarak hazırlanmış kuş türleri rehberi.</p>
+    </header>
+
+    <nav class="filtre-cubugu">
+      <a href="#flamingo-karti">Flamingo</a>
+      <a href="#kaya-kartali-karti">Kaya Kartalı</a>
+      <a href="#leylek-karti">Leylek</a>
+      <a href="#pece-baykus-karti">Peçeli Baykuş</a>
+      <a href="#yali-capkini-karti">Yalıçapkını</a>
+      <a href="#ekstra-karti">Diğer Fotoğraf</a>
+    </nav>
+
+    <main class="kus-listesi">
+
+      <article class="kus-karti" id="flamingo-karti">
+        <img src="flamingo.jpg" alt="Flamingo" />
+        <div class="kart-icerik">
+          <span class="etiket sulak">Sulak Alan</span>
+          <h2>Flamingo</h2>
+          <span class="latin-ad">Phoenicopterus roseus</span>
+          <p>Uzun bacakları ve pembe tüyleriyle tanınır. Rengini beslendiği karides ve alglerdeki doğal pigmentlerden alır. Türkiye'de en çok Tuz Gölü ve Gediz Deltası'nda görülür.</p>
+          <ul class="ozellikler">
+            <li><strong>Kanat Açıklığı:</strong> 140 – 165 cm</li>
+            <li><strong>Yaşam Alanı:</strong> Tuzlu ve sığ göller</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="kus-karti" id="kaya-kartali-karti">
+        <img src="kaya kartalı.jpg" alt="Kaya Kartalı" />
+        <div class="kart-icerik">
+          <span class="etiket yirtici">Yırtıcı</span>
+          <h2>Kaya Kartalı</h2>
+          <span class="latin-ad">Aquila chrysaetos</span>
+          <p>Gökyüzünün en güçlü yırtıcılarından biridir. Keskin görüşü sayesinde kilometrelerce uzaktan avını seçebilir. Yuvalarını yüksek ve sarp kayalıklara kurar.</p>
+          <ul class="ozellikler">
+            <li><strong>Kanat Açıklığı:</strong> 180 – 230 cm</li>
+            <li><strong>Dalış Hızı:</strong> 240+ km/s</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="kus-karti" id="leylek-karti">
+        <img src="leylek.jpg" alt="Leylek" />
+        <div class="kart-icerik">
+          <span class="etiket gocmen">Göçmen</span>
+          <h2>Leylek</h2>
+          <span class="latin-ad">Ciconia ciconia</span>
+          <p>Baharın müjdecisi olarak bilinen göçmen kuşlardandır. Sıcak hava akımlarını kullanarak binlerce kilometre yol kat eder ve çatı tepelerine büyük yuvalar yapar.</p>
+          <ul class="ozellikler">
+            <li><strong>Kanat Açıklığı:</strong> 155 – 165 cm</li>
+            <li><strong>Özellik:</strong> Gaga takırdatarak iletişim kurar</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="kus-karti" id="pece-baykus-karti">
+        <img src="pecelibaykuş.webp" alt="Peçeli Baykuş" />
+        <div class="kart-icerik">
+          <span class="etiket gece">Gece Yırtıcısı</span>
+          <h2>Peçeli Baykuş</h2>
+          <span class="latin-ad">Tyto alba</span>
+          <p>Kalp şeklindeki beyaz yüzü ve tamamen sessiz uçuşuyla tanınır. Keskin işitme duyusu sayesinde zifiri karanlıkta bile avının yerini nokta atışı tespit eder.</p>
+          <ul class="ozellikler">
+            <li><strong>Kanat Açıklığı:</strong> 80 – 95 cm</li>
+            <li><strong>Yaşam Alanı:</strong> Açık araziler, eski yapılar</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="kus-karti" id="yali-capkini-karti">
+        <img src="yalıcapkını.jpg" alt="Yalıçapkını" />
+        <div class="kart-icerik">
+          <span class="etiket sulak">Sulak Alan</span>
+          <h2>Yalıçapkını</h2>
+          <span class="latin-ad">Alcedo atthis</span>
+          <p>Parlak mavi ve turuncu tüyleriyle küçük ama çok dikkat çekici bir kuştur. Nehir ve dere kenarlarındaki dallarda sessizce bekleyip suya hızla dalarak balık avlar.</p>
+          <ul class="ozellikler">
+            <li><strong>Boy:</strong> 16 – 18 cm</li>
+            <li><strong>Beslenme:</strong> Küçük balıklar ve su böcekleri</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="kus-karti" id="ekstra-karti">
+        <img src="pexels-faugustons-19869906.jpg" alt="Doğa Kuş Fotoğrafı" />
+        <div class="kart-icerik">
+          <span class="etiket gocmen">Galeri</span>
+          <h2>Kuş Fotoğrafı</h2>
+          <span class="latin-ad">pexels-faugustons-19869906.jpg</span>
+          <p>Klasörde bulunan ek doğa ve kuş fotoğrafı. Bu kartta da aynı CSS sınıfı ve ID seçicileri kullanılmıştır.</p>
+          <ul class="ozellikler">
+            <li><strong>Dosya:</strong> pexels-faugustons-19869906.jpg</li>
+          </ul>
+        </div>
+      </article>
+
+    </main>
+
+    <footer>
+      <p><a href="../../index.html">← Ana Portföye Dön</a></p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
