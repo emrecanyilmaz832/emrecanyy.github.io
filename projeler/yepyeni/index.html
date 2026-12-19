@@ -1,14 +1,208 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> laptoplar</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ford Mustang Tarihi — Dikey Menülü Site</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f8f9fa;
+      color: #1f2937;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sol Sabit Dikey Menü */
+    .dikey-menu {
+      width: 240px;
+      background-color: #111827;
+      color: #ffffff;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      padding: 28px 18px;
+      display: flex;
+      flex-direction: column;
+      border-right: 4px solid #dc2626;
+    }
+
+    .dikey-menu .logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #ffffff;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .dikey-menu .alt {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-bottom: 28px;
+      border-bottom: 1px solid #374151;
+      padding-bottom: 14px;
+    }
+
+    .dikey-menu a {
+      text-decoration: none;
+      color: #e5e7eb;
+      padding: 12px 14px;
+      margin-bottom: 6px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background-color 0.2s, padding-left 0.2s;
+    }
+
+    .dikey-menu a:hover {
+      background-color: #dc2626;
+      color: #ffffff;
+      padding-left: 20px;
+    }
+
+    .dikey-menu .geri-link {
+      margin-top: auto;
+      background-color: #1f2937;
+      color: #fca5a5;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    /* Sağ Ana İçerik Alanı */
+    .icerik {
+      margin-left: 240px;
+      padding: 40px 44px 70px;
+      max-width: 960px;
+      width: 100%;
+    }
+
+    header {
+      margin-bottom: 32px;
+      border-bottom: 3px solid #dc2626;
+      padding-bottom: 16px;
+    }
+
+    header h1 {
+      font-size: 34px;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: #4b5563;
+      font-size: 16px;
+    }
+
+    section {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-left: 5px solid #dc2626;
+      border-radius: 8px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    section h2 {
+      font-size: 21px;
+      color: #b91c1c;
+      margin-bottom: 10px;
+    }
+
+    section p {
+      line-height: 1.7;
+      color: #374151;
+      font-size: 15.5px;
+      margin-bottom: 10px;
+    }
+
+    section ul {
+      padding-left: 20px;
+      color: #374151;
+      font-size: 15px;
+    }
+
+    section li {
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+      .dikey-menu {
+        position: static;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 4px solid #dc2626;
+      }
+      .icerik {
+        margin-left: 0;
+        padding: 24px 18px;
+      }
+    }
+  </style>
 </head>
 <body>
-    <h1 witdh="500" height="400">fiyat performans iyi laptoplar</h1>
 
+  <nav class="dikey-menu">
+    <div class="logo">Ford Mustang</div>
+    <div class="alt">1964'ten Günümüze Efsane</div>
 
-    <iframe src="" frameborder="0"></iframe>
+    <a href="#giris">Giriş ve Doğuşu</a>
+    <a href="#birinci">1. Nesil (1964–1973)</a>
+    <a href="#shelby">Shelby GT500 &amp; GT350</a>
+    <a href="#modern">Modern Dönem (2005–2024)</a>
+    <a href="#ozellikler">Neden Efsane?</a>
+
+    <a href="../../index.html" class="geri-link">← Ana Portföye Dön</a>
+  </nav>
+
+  <main class="icerik">
+    <header id="giris">
+      <h1>Ford Mustang Tarihi</h1>
+      <p>Amerikan "pony car" sınıfını yaratan ve yarım asrı aşkın süredir otomobil kültürünün simgesi olan Ford Mustang'in yolculuğu.</p>
+    </header>
+
+    <section id="birinci">
+      <h2>1. Nesil (1964–1973): Bir Sınıfın Doğuşu</h2>
+      <p>Ford Mustang ilk kez <strong>17 Nisan 1964</strong> tarihinde New York Dünya Fuarı'nda tanıtıldı. Uygun fiyatı, uzun kaputu ve kısa arka tasarımıyla kısa sürede büyük ilgi gördü; ilk yıl içinde 400 binden fazla satarak beklentileri alt üst etti.</p>
+      <p>1967 ve 1969 yıllarında daha kaslı bir görünüme kavuştu ve Boss 302, Mach 1 gibi efsanevi versiyonlarla sokaklarda ve pistlerde adını duyurdu.</p>
+    </section>
+
+    <section id="shelby">
+      <h2>Shelby GT350 ve GT500</h2>
+      <p>Ünlü yarışçı ve mühendis <strong>Carroll Shelby</strong>, Mustang'i piste hazır bir canavara dönüştürdü. 1965'te çıkan GT350 hafifliği ve yol tutuşuyla öne çıkarken, 1967'de tanıtılan GT500 devasa V8 motoruyla saf güç simgesine dönüştü.</p>
+    </section>
+
+    <section id="modern">
+      <h2>Modern Dönem ve Günümüz (2005–2024)</h2>
+      <p>2005 yılında çıkan beşinci nesille birlikte Mustang, klasik 1960'lar çizgilerine modern bir dönüş yaptı. 2015'teki altıncı nesilde ise bağımsız arka süspansiyon ve turboşarjlı EcoBoost motor seçenekleri eklendi. Yedinci nesil (2024) dijital kokpiti ve atmosferik 5.0L Coyote V8 motoruyla geleneği sürdürüyor.</p>
+    </section>
+
+    <section id="ozellikler">
+      <h2>Mustang'i Efsane Yapan Özellikler</h2>
+      <ul>
+        <li><strong>İkonik Tasarım:</strong> Üç çizgili arka stoplar ve ön ızgaradaki koşan at logosu.</li>
+        <li><strong>V8 Motor Sesi:</strong> 5.0 litrelik motorun kendine özgü derin ve gürleyen sesi.</li>
+        <li><strong>Sinema Kültürü:</strong> <em>Bullitt</em> ve <em>Gone in 60 Seconds</em> gibi filmlerin unutulmaz yıldızı olması.</li>
+        <li><strong>Modifiye Uyumluluğu:</strong> Dünyanın en geniş satış sonrası parça ve modifiye desteğine sahip araçlardan biri olması.</li>
+      </ul>
+    </section>
+  </main>
+
 </body>
 </html>
