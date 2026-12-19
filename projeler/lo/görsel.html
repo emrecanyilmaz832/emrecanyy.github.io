@@ -1,14 +1,275 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ornn — Fotoğraf Galerisi</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --border: #243252;
+      --accent: #f97316;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 40px 20px 70px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 32px;
+      border-left: 4px solid var(--accent);
+      padding-left: 16px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .back-btn {
+      text-decoration: none;
+      color: var(--accent);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 28px 0 16px;
+      color: var(--accent);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .photo-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-caption {
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Yetenek İkonları Izgarası */
+    .icons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+    }
+
+    .icon-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .icon-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .icon-card img {
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      border: 2px solid var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .icon-card span {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Tam Ekran Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 9, 18, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 24px;
+      z-index: 999;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92%;
+      max-height: 80vh;
+      border-radius: 12px;
+      border: 2px solid var(--accent);
+      object-fit: contain;
+    }
+
+    .lightbox p {
+      margin-top: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .lightbox .close-hint {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
-    <a href="index.html">ana hikaye</a><br>
-    <a href="indexyetenek.html">yetenekleri</a><br>
-    <a href="görsel.html">görselleri</a><br>
+
+  <div class="container">
+    <header>
+      <div>
+        <h1>Ornn Fotoğraf Galerisi</h1>
+        <p>Splash art görselleri, kostümler ve yetenek ikonları — büyütmek için görsele tıkla.</p>
+      </div>
+      <a href="index.html" class="back-btn">← Ornn Sayfasına Dön</a>
+    </header>
+
+    <h2 class="section-title">Splash Art &amp; Kostümler</h2>
+    <div class="gallery-grid">
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ornn_0.jpg" alt="Klasik Ornn" />
+        <div class="photo-caption">Klasik Ornn — Dağın Kalbi</div>
+      </div>
+
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ornn_1.jpg" alt="Gök Gürültüsü Lordu Ornn" />
+        <div class="photo-caption">Gök Gürültüsü Lordu Ornn</div>
+      </div>
+
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ornn_2.jpg" alt="Orman Ruhu Ornn" />
+        <div class="photo-caption">Orman Ruhu (Elderwood) Ornn</div>
+      </div>
+
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ornn_11.jpg" alt="Uzay Ritim Ornn" />
+        <div class="photo-caption">Uzay Ritim (Space Groove) Ornn</div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Yetenek Görselleri</h2>
+    <div class="icons-grid">
+      <div class="icon-card" onclick="openLightbox(this)">
+        <img src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/passive/OrnnP.png" alt="Pasif: Yaşayan Ocak" />
+        <span>Pasif: Yaşayan Ocak</span>
+      </div>
+
+      <div class="icon-card" onclick="openLightbox(this)">
+        <img src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/spell/OrnnQ.png" alt="Q: Volkanik Patlama" />
+        <span>Q: Volkanik Patlama</span>
+      </div>
+
+      <div class="icon-card" onclick="openLightbox(this)">
+        <img src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/spell/OrnnW.png" alt="W: Harlı Soluk" />
+        <span>W: Harlı Soluk</span>
+      </div>
+
+      <div class="icon-card" onclick="openLightbox(this)">
+        <img src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/spell/OrnnE.png" alt="E: Kavurucu Hücum" />
+        <span>E: Kavurucu Hücum</span>
+      </div>
+
+      <div class="icon-card" onclick="openLightbox(this)">
+        <img src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/spell/OrnnR.png" alt="R: Ocak Tanrısı'nın Çağrısı" />
+        <span>R: Ocak Tanrısı'nın Çağrısı</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tam Ekran Önizleme -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="" />
+    <p id="lightbox-caption"></p>
+    <span class="close-hint">Kapatmak için herhangi bir yere tıkla</span>
+  </div>
+
+  <script>
+    function openLightbox(card) {
+      const img = card.querySelector('img');
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox-caption').textContent = img.alt;
+      document.getElementById('lightbox').classList.add('active');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+  </script>
+
 </body>
 </html>
