@@ -3,326 +3,247 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Türkiye'nin Kuş Türleri — CSS Seçiciler Uygulaması</title>
+  <title>HTML Etiketleri ve Açıklamaları — Hafta 3</title>
   <style>
-    /* Evrensel Seçici (*) */
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-hover: #192540;
+      --border: #243252;
+      --accent: #2dd4bf;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --code-bg: #0a0f1d;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    /* Etiket Seçici (body) */
     body {
-      background-color: #f0f7f4;
-      color: #1e293b;
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
       line-height: 1.65;
-      padding: 36px 20px 70px;
+      padding: 40px 20px 80px;
     }
 
-    /* ID Seçici (#ana-kapsayici) */
-    #ana-kapsayici {
-      max-width: 980px;
+    .container {
+      max-width: 820px;
       margin: 0 auto;
     }
 
-    /* Etiket + ID Birleşik Seçici */
-    header#ust-bilgi {
-      background: linear-gradient(135deg, #065f46, #0d9488);
-      color: #ffffff;
-      padding: 34px 30px;
-      border-radius: 16px;
-      margin-bottom: 26px;
-      box-shadow: 0 8px 24px rgba(6, 95, 70, 0.18);
+    header {
+      margin-bottom: 32px;
+      border-left: 4px solid var(--accent);
+      padding-left: 18px;
     }
 
-    /* Gruplama Seçici (h1, h2) */
-    h1, h2 {
-      letter-spacing: -0.02em;
-    }
-
-    header#ust-bilgi h1 {
-      font-size: 2.2rem;
-      margin-bottom: 6px;
-    }
-
-    header#ust-bilgi p {
-      font-size: 1rem;
-      opacity: 0.92;
-    }
-
-    /* Class Seçici (.filtre-cubugu) */
-    .filtre-cubugu {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 26px;
-    }
-
-    /* Çocuk Seçici (.filtre-cubugu > a) */
-    .filtre-cubugu > a {
-      text-decoration: none;
-      background-color: #ffffff;
-      color: #065f46;
-      border: 1px solid #a7f3d0;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: all 0.2s ease;
-    }
-
-    /* Sözde Sınıf (:hover) */
-    .filtre-cubugu > a:hover {
-      background-color: #065f46;
-      color: #ffffff;
-      transform: translateY(-2px);
-    }
-
-    /* Izgara Düzeni */
-    .kus-listesi {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 22px;
-    }
-
-    /* Class Seçici (.kus-karti) */
-    .kus-karti {
-      background-color: #ffffff;
-      border: 1px solid #d1fae5;
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .kus-karti:hover {
-      transform: translateY(-4px);
-      border-color: #10b981;
-      box-shadow: 0 12px 24px rgba(6, 95, 70, 0.14);
-    }
-
-    /* Torun Seçici (.kus-karti img) */
-    .kus-karti img {
-      width: 100%;
-      height: 210px;
-      object-fit: cover;
-      display: block;
-      background-color: #e2e8f0;
-    }
-
-    .kart-icerik {
-      padding: 20px;
-    }
-
-    /* Torun Seçici (.kus-karti h2) */
-    .kus-karti h2 {
-      font-size: 1.35rem;
-      color: #064e3b;
-      margin-bottom: 4px;
-    }
-
-    .latin-ad {
-      display: block;
-      font-size: 0.85rem;
-      font-style: italic;
-      color: #64748b;
-      margin-bottom: 10px;
-    }
-
-    /* Çoklu Class Seçici */
-    .etiket {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 700;
+    .badge {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      padding: 3px 10px;
-      border-radius: 6px;
-      margin-bottom: 10px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: inline-block;
     }
 
-    .etiket.yirtici {
-      background-color: #fef2f2;
-      color: #b91c1c;
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
     }
 
-    .etiket.sulak {
-      background-color: #eff6ff;
-      color: #1d4ed8;
+    header p {
+      color: var(--muted);
+      font-size: 1rem;
     }
 
-    .etiket.gocmen {
-      background-color: #fefce8;
-      color: #a16207;
+    .search-box {
+      margin-bottom: 24px;
     }
 
-    .etiket.gece {
-      background-color: #f3e8ff;
-      color: #6b21a8;
+    .search-box input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.2s ease;
     }
 
-    .kus-karti p {
-      color: #334155;
-      font-size: 0.94rem;
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+
+    .item:hover {
+      border-color: var(--accent);
+      background: var(--card-hover);
+      transform: translateX(4px);
+    }
+
+    .tag-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag-name {
+      font-family: Consolas, Monaco, 'Courier New', monospace;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .tag-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .desc {
+      font-size: 0.96rem;
+      color: var(--muted);
       margin-bottom: 12px;
     }
 
-    /* Liste Seçici (.ozellikler li) */
-    .ozellikler {
-      list-style: none;
-      border-top: 1px solid #e2e8f0;
-      padding-top: 10px;
-      font-size: 0.87rem;
-      color: #475569;
+    pre {
+      background: var(--code-bg);
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-family: Consolas, Monaco, 'Courier New', monospace;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      overflow-x: auto;
     }
 
-    .ozellikler li {
-      margin-bottom: 3px;
-    }
-
-    /* Sözde Öğe (::before) */
-    .ozellikler li::before {
-      content: "• ";
-      color: #0d9488;
-      font-weight: bold;
-    }
-
-    /* ID Seçicilerle Öne Çıkan Üst Çizgiler */
-    #flamingo-karti { border-top: 4px solid #ec4899; }
-    #kaya-kartali-karti { border-top: 4px solid #b91c1c; }
-    #leylek-karti { border-top: 4px solid #d97706; }
-    #pece-baykus-karti { border-top: 4px solid #7c3aed; }
-    #yali-capkini-karti { border-top: 4px solid #0284c7; }
-    #ekstra-karti { border-top: 4px solid #059669; }
-
-    footer {
-      margin-top: 40px;
-      text-align: center;
-      font-size: 0.92rem;
-    }
-
-    footer a {
-      color: #065f46;
+    .back-link {
+      display: inline-block;
+      margin-top: 36px;
+      color: var(--accent);
       text-decoration: none;
-      font-weight: 700;
+      font-weight: 600;
+      font-size: 0.95rem;
     }
 
-    footer a:hover {
+    .back-link:hover {
       text-decoration: underline;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 0;
+      display: none;
     }
   </style>
 </head>
 <body>
-
-  <div id="ana-kapsayici">
-
-    <header id="ust-bilgi">
-      <h1>Türkiye'nin Kuş Türleri</h1>
-      <p>CSS seçiciler (`*`, etiket, `.class`, `#id`, `>`, `:hover`, `::before`, gruplama) kullanılarak hazırlanmış kuş türleri rehberi.</p>
+  <div class="container">
+    <header>
+      <span class="badge">Hafta 3 · HTML Etiketleri</span>
+      <h1>HTML Etiketleri ve Açıklamaları</h1>
+      <p>Web sayfalarını oluştururken en sık kullanılan HTML etiketleri, ne işe yaradıkları ve kısa kullanım örnekleri.</p>
     </header>
 
-    <nav class="filtre-cubugu">
-      <a href="#flamingo-karti">Flamingo</a>
-      <a href="#kaya-kartali-karti">Kaya Kartalı</a>
-      <a href="#leylek-karti">Leylek</a>
-      <a href="#pece-baykus-karti">Peçeli Baykuş</a>
-      <a href="#yali-capkini-karti">Yalıçapkını</a>
-      <a href="#ekstra-karti">Diğer Fotoğraf</a>
-    </nav>
+    <div class="search-box">
+      <input type="text" id="search" placeholder="Etiket veya açıklama ara... (ör: div, link, başlık, tablo)" />
+    </div>
 
-    <main class="kus-listesi">
+    <div class="list" id="list"></div>
+    <div class="empty" id="empty">Aramana uygun etiket bulunamadı.</div>
 
-      <article class="kus-karti" id="flamingo-karti">
-        <img src="flamingo.jpg" alt="Flamingo" />
-        <div class="kart-icerik">
-          <span class="etiket sulak">Sulak Alan</span>
-          <h2>Flamingo</h2>
-          <span class="latin-ad">Phoenicopterus roseus</span>
-          <p>Uzun bacakları ve pembe tüyleriyle tanınır. Rengini beslendiği karides ve alglerdeki doğal pigmentlerden alır. Türkiye'de en çok Tuz Gölü ve Gediz Deltası'nda görülür.</p>
-          <ul class="ozellikler">
-            <li><strong>Kanat Açıklığı:</strong> 140 – 165 cm</li>
-            <li><strong>Yaşam Alanı:</strong> Tuzlu ve sığ göller</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="kus-karti" id="kaya-kartali-karti">
-        <img src="kaya kartalı.jpg" alt="Kaya Kartalı" />
-        <div class="kart-icerik">
-          <span class="etiket yirtici">Yırtıcı</span>
-          <h2>Kaya Kartalı</h2>
-          <span class="latin-ad">Aquila chrysaetos</span>
-          <p>Gökyüzünün en güçlü yırtıcılarından biridir. Keskin görüşü sayesinde kilometrelerce uzaktan avını seçebilir. Yuvalarını yüksek ve sarp kayalıklara kurar.</p>
-          <ul class="ozellikler">
-            <li><strong>Kanat Açıklığı:</strong> 180 – 230 cm</li>
-            <li><strong>Dalış Hızı:</strong> 240+ km/s</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="kus-karti" id="leylek-karti">
-        <img src="leylek.jpg" alt="Leylek" />
-        <div class="kart-icerik">
-          <span class="etiket gocmen">Göçmen</span>
-          <h2>Leylek</h2>
-          <span class="latin-ad">Ciconia ciconia</span>
-          <p>Baharın müjdecisi olarak bilinen göçmen kuşlardandır. Sıcak hava akımlarını kullanarak binlerce kilometre yol kat eder ve çatı tepelerine büyük yuvalar yapar.</p>
-          <ul class="ozellikler">
-            <li><strong>Kanat Açıklığı:</strong> 155 – 165 cm</li>
-            <li><strong>Özellik:</strong> Gaga takırdatarak iletişim kurar</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="kus-karti" id="pece-baykus-karti">
-        <img src="pecelibaykuş.webp" alt="Peçeli Baykuş" />
-        <div class="kart-icerik">
-          <span class="etiket gece">Gece Yırtıcısı</span>
-          <h2>Peçeli Baykuş</h2>
-          <span class="latin-ad">Tyto alba</span>
-          <p>Kalp şeklindeki beyaz yüzü ve tamamen sessiz uçuşuyla tanınır. Keskin işitme duyusu sayesinde zifiri karanlıkta bile avının yerini nokta atışı tespit eder.</p>
-          <ul class="ozellikler">
-            <li><strong>Kanat Açıklığı:</strong> 80 – 95 cm</li>
-            <li><strong>Yaşam Alanı:</strong> Açık araziler, eski yapılar</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="kus-karti" id="yali-capkini-karti">
-        <img src="yalıcapkını.jpg" alt="Yalıçapkını" />
-        <div class="kart-icerik">
-          <span class="etiket sulak">Sulak Alan</span>
-          <h2>Yalıçapkını</h2>
-          <span class="latin-ad">Alcedo atthis</span>
-          <p>Parlak mavi ve turuncu tüyleriyle küçük ama çok dikkat çekici bir kuştur. Nehir ve dere kenarlarındaki dallarda sessizce bekleyip suya hızla dalarak balık avlar.</p>
-          <ul class="ozellikler">
-            <li><strong>Boy:</strong> 16 – 18 cm</li>
-            <li><strong>Beslenme:</strong> Küçük balıklar ve su böcekleri</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="kus-karti" id="ekstra-karti">
-        <img src="pexels-faugustons-19869906.jpg" alt="Doğa Kuş Fotoğrafı" />
-        <div class="kart-icerik">
-          <span class="etiket gocmen">Galeri</span>
-          <h2>Kuş Fotoğrafı</h2>
-          <span class="latin-ad">pexels-faugustons-19869906.jpg</span>
-          <p>Klasörde bulunan ek doğa ve kuş fotoğrafı. Bu kartta da aynı CSS sınıfı ve ID seçicileri kullanılmıştır.</p>
-          <ul class="ozellikler">
-            <li><strong>Dosya:</strong> pexels-faugustons-19869906.jpg</li>
-          </ul>
-        </div>
-      </article>
-
-    </main>
-
-    <footer>
-      <p><a href="../../index.html">← Ana Portföye Dön</a></p>
-    </footer>
-
+    <a class="back-link" href="../../index.html">← Ana Portföye Dön</a>
   </div>
 
+  <script>
+    const tags = [
+      { tag: '<!DOCTYPE html>', title: 'Belge Türü', desc: 'Tarayıcıya bu dosyanın güncel HTML5 standardında yazıldığını bildirir. Sayfanın en üst satırında yer alır.', example: '<!DOCTYPE html>' },
+      { tag: '<html>', title: 'Kök Etiket', desc: 'Sayfadaki tüm HTML kodlarını içine alan en dış kapsayıcıdır. Dil ayarı (lang="tr") burada verilir.', example: '<html lang="tr"> ... </html>' },
+      { tag: '<head>', title: 'Üst Bilgi / Ayarlar', desc: 'Kullanıcının sayfada doğrudan görmediği başlık, karakter seti, CSS ve font bağlantılarını tutar.', example: '<head><title>Sayfam</title></head>' },
+      { tag: '<title>', title: 'Sekme Başlığı', desc: 'Tarayıcı sekmesinde ve Google arama sonuçlarında görünen sayfa başlığını belirler.', example: '<title>Portföyüm</title>' },
+      { tag: '<body>', title: 'Gövde', desc: 'Ekranda görünen tüm metin, resim, buton, video ve kutular bu etiketin içine yazılır.', example: '<body>Merhaba Dünya</body>' },
+      { tag: '<h1> – <h6>', title: 'Başlık Etiketleri', desc: 'Sayfadaki başlıkları önem ve büyüklük sırasına göre tanımlar. h1 en büyük ana başlıktır, h6 en küçüğüdür.', example: '<h1>Ana Başlık</h1>\n<h2>Alt Başlık</h2>' },
+      { tag: '<p>', title: 'Paragraf', desc: 'Normal metin blokları ve paragraflar oluşturmak için kullanılır.', example: '<p>Bu bir paragraf metnidir.</p>' },
+      { tag: '<a>', title: 'Bağlantı (Link)', desc: 'Başka bir web sayfasına, dosyaya veya sayfa içi bir bölüme tıklanabilir link verir.', example: '<a href="https://google.com">Google\'a Git</a>' },
+      { tag: '<img>', title: 'Görsel (Resim)', desc: 'Sayfaya resim ekler. src resim yolunu, alt ise resim yüklenmezse görünecek açıklamayı belirtir.', example: '<img src="kedi.jpg" alt="Sevimli kedi">' },
+      { tag: '<div>', title: 'Kutu / Bölüm', desc: 'Sayfadaki öğeleri gruplamak ve CSS ile düzenlemek (layout) için en çok kullanılan kapsayıcıdır.', example: '<div class="kart">Kart içeriği</div>' },
+      { tag: '<span>', title: 'Satır İçi Kapsayıcı', desc: 'Bir paragrafın içindeki sadece belirli bir kelimeyi veya kısmı biçimlendirmek için kullanılır.', example: '<p>Bu <span style="color:cyan">önemli</span> bir kelime.</p>' },
+      { tag: '<ul> / <ol> / <li>', title: 'Listeler', desc: 'ul sırasız (noktalı), ol sıralı (numaralı) liste oluşturur. Her bir madde li etiketi içine yazılır.', example: '<ul>\n  <li>Birinci madde</li>\n  <li>İkinci madde</li>\n</ul>' },
+      { tag: '<br>', title: 'Satır Atlama', desc: 'Bulunduğu yerden itibaren metni bir alt satıra indirir. Kapanış etiketi yoktur.', example: 'Birinci satır<br>İkinci satır' },
+      { tag: '<hr>', title: 'Yatay Çizgi', desc: 'İki bölüm arasına boydan boya yatay bir ayırıcı çizgi çizer.', example: '<p>Üst bölüm</p>\n<hr>\n<p>Alt bölüm</p>' },
+      { tag: '<strong> / <em>', title: 'Vurgu Etiketleri', desc: 'strong metni kalın (önemli), em ise italik (vurgulu) hale getirir.', example: '<strong>Dikkat!</strong> Bu <em>çok</em> önemli.' },
+      { tag: '<table>', title: 'Tablo', desc: 'Verileri düzenli satır ve sütunlara ayırır. tr satır, th başlık hücresi, td normal veri hücresidir.', example: '<table>\n  <tr><th>Ad</th><th>Not</th></tr>\n  <tr><td>Ali</td><td>90</td></tr>\n</table>' },
+      { tag: '<form> / <input>', title: 'Form ve Giriş', desc: 'Kullanıcıdan ad, e-posta, şifre veya mesaj gibi veriler almak için kullanılır.', example: '<form>\n  <input type="text" placeholder="Adın">\n</form>' },
+      { tag: '<button>', title: 'Buton', desc: 'Tıklanabilir düğme oluşturur. Form göndermek veya JavaScript işlemi başlatmak için kullanılır.', example: '<button>Gönder</button>' },
+      { tag: '<header>', title: 'Üst Bilgi Alanı', desc: 'Sayfanın veya bir bölümün logo, başlık ve menü içeren üst kısmını semantik olarak belirtir.', example: '<header><h1>Logo</h1></header>' },
+      { tag: '<nav>', title: 'Menü / Gezinme', desc: 'Sayfadaki ana menü linklerini içine alan gezinme (navigation) bölümüdür.', example: '<nav>\n  <a href="#">Ana Sayfa</a>\n  <a href="#">İletişim</a>\n</nav>' },
+      { tag: '<footer>', title: 'Alt Bilgi Alanı', desc: 'Sayfanın en altında telif hakkı, sosyal medya veya iletişim bilgilerinin yer aldığı bölümdür.', example: '<footer>© 2026 Tüm hakları saklıdır.</footer>' }
+    ];
+
+    const list = document.getElementById('list');
+    const empty = document.getElementById('empty');
+    const search = document.getElementById('search');
+
+    function escapeHtml(text) {
+      return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function render(filter = '') {
+      const q = filter.toLowerCase().trim();
+      const filtered = tags.filter(item =>
+        item.tag.toLowerCase().includes(q) ||
+        item.title.toLowerCase().includes(q) ||
+        item.desc.toLowerCase().includes(q)
+      );
+
+      list.innerHTML = '';
+      empty.style.display = filtered.length === 0 ? 'block' : 'none';
+
+      filtered.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'item';
+        el.innerHTML = `
+          <div class="tag-header">
+            <span class="tag-name">${escapeHtml(item.tag)}</span>
+            <span class="tag-title">${item.title}</span>
+          </div>
+          <p class="desc">${item.desc}</p>
+          <pre><code>${escapeHtml(item.example)}</code></pre>
+        `;
+        list.appendChild(el);
+      });
+    }
+
+    search.addEventListener('input', e => render(e.target.value));
+    render();
+  </script>
 </body>
 </html>
