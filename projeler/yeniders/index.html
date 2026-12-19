@@ -190,3 +190,139 @@
 
     /* ID Seçicilerle Öne Çıkan Üst Çizgiler */
     #flamingo-karti { border-top: 4px solid #ec4899; }
+    #kaya-kartali-karti { border-top: 4px solid #b91c1c; }
+    #leylek-karti { border-top: 4px solid #d97706; }
+    #pece-baykus-karti { border-top: 4px solid #7c3aed; }
+    #yali-capkini-karti { border-top: 4px solid #0284c7; }
+    #ekstra-karti { border-top: 4px solid #059669; }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    footer a {
+      color: #065f46;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="ana-kapsayici">
+
+    <header id="ust-bilgi">
+      <h1>Türkiye'nin Kuş Türleri</h1>
+      <p>CSS seçiciler (`*`, etiket, `.class`, `#id`, `>`, `:hover`, `::before`, gruplama) kullanılarak hazırlanmış kuş türleri rehberi.</p>
+    </header>
+
+    <nav class="filtre-cubugu">
+      <a href="#flamingo-karti">Flamingo</a>
+      <a href="#kaya-kartali-karti">Kaya Kartalı</a>
+      <a href="#leylek-karti">Leylek</a>
+      <a href="#pece-baykus-karti">Peçeli Baykuş</a>
+      <a href="#yali-capkini-karti">Yalıçapkını</a>
+      <a href="#ekstra-karti">Diğer Fotoğraf</a>
+    </nav>
+
+    <main class="kus-listesi">
+
+      <article class="kus-karti" id="flamingo-karti">
+        <img src="flamingo.jpg" alt="Flamingo" />
+        <div class="kart-icerik">
+          <span class="etiket sulak">Sulak Alan</span>
+          <h2>Flamingo</h2>
+          <span class="latin-ad">Phoenicopterus roseus</span>
+          <p>Uzun bacakları ve pembe tüyleriyle tanınır. Rengini beslendiği karides ve alglerdeki doğal pigmentlerden alır. Türkiye'de en çok Tuz Gölü ve Gediz Deltası'nda görülür.</p>
+          <ul class="ozellikler">
+            <li><strong>Kanat Açıklığı:</strong> 140 – 165 cm</li>
+            <li><strong>Yaşam Alanı:</strong> Tuzlu ve sığ göller</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="kus-karti" id="kaya-kartali-karti">
+        <img src="kaya kartalı.jpg" alt="Kaya Kartalı" />
+        <div class="kart-icerik">
+          <span class="etiket yirtici">Yırtıcı</span>
+          <h2>Kaya Kartalı</h2>
+          <span class="latin-ad">Aquila chrysaetos</span>
+          <p>Gökyüzünün en güçlü yırtıcılarından biridir. Keskin görüşü sayesinde kilometrelerce uzaktan avını seçebilir. Yuvalarını yüksek ve sarp kayalıklara kurar.</p>
+          <ul class="ozellikler">
+            <li><strong>Kanat Açıklığı:</strong> 180 – 230 cm</li>
+            <li><strong>Dalış Hızı:</strong> 240+ km/s</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="kus-karti" id="leylek-karti">
+        <img src="leylek.jpg" alt="Leylek" />
+        <div class="kart-icerik">
+          <span class="etiket gocmen">Göçmen</span>
+          <h2>Leylek</h2>
+          <span class="latin-ad">Ciconia ciconia</span>
+          <p>Baharın müjdecisi olarak bilinen göçmen kuşlardandır. Sıcak hava akımlarını kullanarak binlerce kilometre yol kat eder ve çatı tepelerine büyük yuvalar yapar.</p>
+          <ul class="ozellikler">
+            <li><strong>Kanat Açıklığı:</strong> 155 – 165 cm</li>
+            <li><strong>Özellik:</strong> Gaga takırdatarak iletişim kurar</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="kus-karti" id="pece-baykus-karti">
+        <img src="pecelibaykuş.webp" alt="Peçeli Baykuş" />
+        <div class="kart-icerik">
+          <span class="etiket gece">Gece Yırtıcısı</span>
+          <h2>Peçeli Baykuş</h2>
+          <span class="latin-ad">Tyto alba</span>
+          <p>Kalp şeklindeki beyaz yüzü ve tamamen sessiz uçuşuyla tanınır. Keskin işitme duyusu sayesinde zifiri karanlıkta bile avının yerini nokta atışı tespit eder.</p>
+          <ul class="ozellikler">
+            <li><strong>Kanat Açıklığı:</strong> 80 – 95 cm</li>
+            <li><strong>Yaşam Alanı:</strong> Açık araziler, eski yapılar</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="kus-karti" id="yali-capkini-karti">
+        <img src="yalıcapkını.jpg" alt="Yalıçapkını" />
+        <div class="kart-icerik">
+          <span class="etiket sulak">Sulak Alan</span>
+          <h2>Yalıçapkını</h2>
+          <span class="latin-ad">Alcedo atthis</span>
+          <p>Parlak mavi ve turuncu tüyleriyle küçük ama çok dikkat çekici bir kuştur. Nehir ve dere kenarlarındaki dallarda sessizce bekleyip suya hızla dalarak balık avlar.</p>
+          <ul class="ozellikler">
+            <li><strong>Boy:</strong> 16 – 18 cm</li>
+            <li><strong>Beslenme:</strong> Küçük balıklar ve su böcekleri</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="kus-karti" id="ekstra-karti">
+        <img src="pexels-faugustons-19869906.jpg" alt="Doğa Kuş Fotoğrafı" />
+        <div class="kart-icerik">
+          <span class="etiket gocmen">Galeri</span>
+          <h2>Kuş Fotoğrafı</h2>
+          <span class="latin-ad">pexels-faugustons-19869906.jpg</span>
+          <p>Klasörde bulunan ek doğa ve kuş fotoğrafı. Bu kartta da aynı CSS sınıfı ve ID seçicileri kullanılmıştır.</p>
+          <ul class="ozellikler">
+            <li><strong>Dosya:</strong> pexels-faugustons-19869906.jpg</li>
+          </ul>
+        </div>
+      </article>
+
+    </main>
+
+    <footer>
+      <p><a href="../../index.html">← Ana Portföye Dön</a></p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
