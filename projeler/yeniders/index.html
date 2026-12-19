@@ -189,4 +189,61 @@
       { tag: '<html>', title: 'Kök Etiket', desc: 'Sayfadaki tüm HTML kodlarını içine alan en dış kapsayıcıdır. Dil ayarı (lang="tr") burada verilir.', example: '<html lang="tr"> ... </html>' },
       { tag: '<head>', title: 'Üst Bilgi / Ayarlar', desc: 'Kullanıcının sayfada doğrudan görmediği başlık, karakter seti, CSS ve font bağlantılarını tutar.', example: '<head><title>Sayfam</title></head>' },
       { tag: '<title>', title: 'Sekme Başlığı', desc: 'Tarayıcı sekmesinde ve Google arama sonuçlarında görünen sayfa başlığını belirler.', example: '<title>Portföyüm</title>' },
-      { tag: '<body>', title: 'Gövde', desc: 'Ekranda görünen tüm metin,
+      { tag: '<body>', title: 'Gövde', desc: 'Ekranda görünen tüm metin, resim, buton, video ve kutular bu etiketin içine yazılır.', example: '<body>Merhaba Dünya</body>' },
+      { tag: '<h1> – <h6>', title: 'Başlık Etiketleri', desc: 'Sayfadaki başlıkları önem ve büyüklük sırasına göre tanımlar. h1 en büyük ana başlıktır, h6 en küçüğüdür.', example: '<h1>Ana Başlık</h1>\n<h2>Alt Başlık</h2>' },
+      { tag: '<p>', title: 'Paragraf', desc: 'Normal metin blokları ve paragraflar oluşturmak için kullanılır.', example: '<p>Bu bir paragraf metnidir.</p>' },
+      { tag: '<a>', title: 'Bağlantı (Link)', desc: 'Başka bir web sayfasına, dosyaya veya sayfa içi bir bölüme tıklanabilir link verir.', example: '<a href="https://google.com">Google\'a Git</a>' },
+      { tag: '<img>', title: 'Görsel (Resim)', desc: 'Sayfaya resim ekler. src resim yolunu, alt ise resim yüklenmezse görünecek açıklamayı belirtir.', example: '<img src="kedi.jpg" alt="Sevimli kedi">' },
+      { tag: '<div>', title: 'Kutu / Bölüm', desc: 'Sayfadaki öğeleri gruplamak ve CSS ile düzenlemek (layout) için en çok kullanılan kapsayıcıdır.', example: '<div class="kart">Kart içeriği</div>' },
+      { tag: '<span>', title: 'Satır İçi Kapsayıcı', desc: 'Bir paragrafın içindeki sadece belirli bir kelimeyi veya kısmı biçimlendirmek için kullanılır.', example: '<p>Bu <span style="color:cyan">önemli</span> bir kelime.</p>' },
+      { tag: '<ul> / <ol> / <li>', title: 'Listeler', desc: 'ul sırasız (noktalı), ol sıralı (numaralı) liste oluşturur. Her bir madde li etiketi içine yazılır.', example: '<ul>\n  <li>Birinci madde</li>\n  <li>İkinci madde</li>\n</ul>' },
+      { tag: '<br>', title: 'Satır Atlama', desc: 'Bulunduğu yerden itibaren metni bir alt satıra indirir. Kapanış etiketi yoktur.', example: 'Birinci satır<br>İkinci satır' },
+      { tag: '<hr>', title: 'Yatay Çizgi', desc: 'İki bölüm arasına boydan boya yatay bir ayırıcı çizgi çizer.', example: '<p>Üst bölüm</p>\n<hr>\n<p>Alt bölüm</p>' },
+      { tag: '<strong> / <em>', title: 'Vurgu Etiketleri', desc: 'strong metni kalın (önemli), em ise italik (vurgulu) hale getirir.', example: '<strong>Dikkat!</strong> Bu <em>çok</em> önemli.' },
+      { tag: '<table>', title: 'Tablo', desc: 'Verileri düzenli satır ve sütunlara ayırır. tr satır, th başlık hücresi, td normal veri hücresidir.', example: '<table>\n  <tr><th>Ad</th><th>Not</th></tr>\n  <tr><td>Ali</td><td>90</td></tr>\n</table>' },
+      { tag: '<form> / <input>', title: 'Form ve Giriş', desc: 'Kullanıcıdan ad, e-posta, şifre veya mesaj gibi veriler almak için kullanılır.', example: '<form>\n  <input type="text" placeholder="Adın">\n</form>' },
+      { tag: '<button>', title: 'Buton', desc: 'Tıklanabilir düğme oluşturur. Form göndermek veya JavaScript işlemi başlatmak için kullanılır.', example: '<button>Gönder</button>' },
+      { tag: '<header>', title: 'Üst Bilgi Alanı', desc: 'Sayfanın veya bir bölümün logo, başlık ve menü içeren üst kısmını semantik olarak belirtir.', example: '<header><h1>Logo</h1></header>' },
+      { tag: '<nav>', title: 'Menü / Gezinme', desc: 'Sayfadaki ana menü linklerini içine alan gezinme (navigation) bölümüdür.', example: '<nav>\n  <a href="#">Ana Sayfa</a>\n  <a href="#">İletişim</a>\n</nav>' },
+      { tag: '<footer>', title: 'Alt Bilgi Alanı', desc: 'Sayfanın en altında telif hakkı, sosyal medya veya iletişim bilgilerinin yer aldığı bölümdür.', example: '<footer>© 2026 Tüm hakları saklıdır.</footer>' }
+    ];
+
+    const list = document.getElementById('list');
+    const empty = document.getElementById('empty');
+    const search = document.getElementById('search');
+
+    function escapeHtml(text) {
+      return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function render(filter = '') {
+      const q = filter.toLowerCase().trim();
+      const filtered = tags.filter(item =>
+        item.tag.toLowerCase().includes(q) ||
+        item.title.toLowerCase().includes(q) ||
+        item.desc.toLowerCase().includes(q)
+      );
+
+      list.innerHTML = '';
+      empty.style.display = filtered.length === 0 ? 'block' : 'none';
+
+      filtered.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'item';
+        el.innerHTML = `
+          <div class="tag-header">
+            <span class="tag-name">${escapeHtml(item.tag)}</span>
+            <span class="tag-title">${item.title}</span>
+          </div>
+          <p class="desc">${item.desc}</p>
+          <pre><code>${escapeHtml(item.example)}</code></pre>
+        `;
+        list.appendChild(el);
+      });
+    }
+
+    search.addEventListener('input', e => render(e.target.value));
+    render();
+  </script>
+</body>
+</html>
