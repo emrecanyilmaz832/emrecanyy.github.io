@@ -1,449 +1,223 @@
 <!DOCTYPE html>
 <html lang="tr">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fiyat Performans Laptoplar — Iframe Uygulaması | Hafta 8</title>
+  <style>
+    body {
+      background-color: #ffffff;
+      color: #222222;
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      padding: 30px 15px 60px;
+      text-align: center;
+      line-height: 1.6;
+    }
 
-    <title>Adınız Soyadınız | Portfolyo</title>
+    .kapsayici {
+      max-width: 960px;
+      margin: 0 auto;
+    }
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    h1 {
+      font-size: 28px;
+      color: #111111;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
 
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    .alt-baslik {
+      color: #555555;
+      font-size: 15px;
+      font-style: italic;
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
 
-    <!-- Özel CSS -->
-    <link rel="stylesheet" href="style.css">
+    hr {
+      border: 0;
+      border-top: 2px solid #dddddd;
+      margin: 20px 0;
+    }
 
+    .menu {
+      margin: 22px 0;
+    }
+
+    .menu button {
+      background-color: #333333;
+      color: #ffffff;
+      border: none;
+      padding: 12px 22px;
+      margin: 5px;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .menu button:hover {
+      background-color: #555555;
+    }
+
+    .menu button.aktif {
+      background-color: #005a9e;
+    }
+
+    iframe {
+      width: 100%;
+      height: 460px;
+      border: 2px solid #222222;
+      background-color: #fafafa;
+      border-radius: 4px;
+    }
+
+    .bilgi-notu {
+      margin-top: 16px;
+      font-size: 13.5px;
+      color: #444444;
+    }
+
+    .geri-link {
+      display: inline-block;
+      margin-top: 24px;
+      color: #005a9e;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .geri-link:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
-
 <body>
 
-    <!-- Navigasyon Menüsü -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="kapsayici">
+    <h1>Fiyat Performans İyi Laptoplar</h1>
+    <p class="alt-baslik">Hafta 8 — <b>&lt;iframe&gt;</b> Uygulaması ve Model Karşılaştırmaları</p>
 
-    <div class="container">
+    <hr />
 
-        <!-- Logo / İsim -->
-        <a class="navbar-brand" href="#giris">Ad Soyad</a>
+    <div class="menu">
+      <button class="aktif" onclick="sayfaAc('anasayfa', this)">Ana Sayfa</button>
+      <button onclick="sayfaAc('modeller', this)">F/P Modeller</button>
+      <button onclick="sayfaAc('ekran', this)">Ekran &amp; Donanım Rehberi</button>
+      <button onclick="sayfaAc('iletisim', this)">İletişim / Notlar</button>
+    </div>
 
-        <!-- Mobil Menü Butonu -->
-        <button 
-            class="navbar-toggler" 
-            type="button" 
-            data-bs-toggle="collapse" 
-            data-bs-target="#menu" 
-            aria-controls="menu" 
-            aria-expanded="false" 
-            aria-label="Menüyü aç">
+    <iframe id="ekran" name="ekran" title="Laptop Bilgi Ekranı"></iframe>
 
-            <span class="navbar-toggler-icon"></span>
+    <p class="bilgi-notu">
+      <u>Not:</u> Yukarıdaki butonlara tıklayarak <b>&lt;iframe&gt;</b> penceresinin içindeki sayfalar arasında geçiş yapabilirsiniz.
+    </p>
 
-        </button>
+    <a class="geri-link" href="../../index.html">← Ana Portföye Dön</a>
+  </div>
 
-        <!-- Menü Bağlantıları -->
-        <div class="collapse navbar-collapse" id="menu">
+  <script>
+    const ortakStil = `
+      <style>
+        body { font-family: Arial, sans-serif; padding: 24px; color: #222; background: #fafafa; line-height: 1.6; }
+        h2 { color: #005a9e; margin-top: 0; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 14px; background: #fff; font-size: 14px; }
+        th, td { border: 1px solid #d1d5db; padding: 10px 12px; text-align: left; }
+        th { background: #333; color: #fff; }
+        tr:nth-child(even) { background: #f3f4f6; }
+        .kutu { background: #fff; border: 1px solid #d1d5db; padding: 14px 18px; border-radius: 4px; margin-top: 12px; }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 6px; }
+      </style>
+    `;
 
-            <ul class="navbar-nav ms-auto">
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#giris">Ana Sayfa</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#hakkimda">Hakkımda</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#yetenekler">Yetenekler</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#projeler">Projeler</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#iletisim">İletişim</a>
-                </li>
-
-            </ul>
-
+    const sayfalar = {
+      anasayfa: `
+        ${ortakStil}
+        <h2>Hoş Geldiniz</h2>
+        <p>Bu sayfa, <b>&lt;iframe&gt;</b> etiketi kullanılarak tek bir çerçeve içinde farklı içeriklerin gösterilmesi amacıyla hazırlanmıştır.</p>
+        <div class="kutu">
+          <p><strong>Bir fiyat-performans laptop alırken nelere bakılır?</strong></p>
+          <ul>
+            <li><b>Ekran Kalitesi:</b> %100 DCI-P3 renk kapsamı ve QHD+ (2560×1600) çözünürlük.</li>
+            <li><b>İşlemci &amp; Ekran Kartı Dengesi:</b> Darboğaz (bottleneck) yapmayan uyumlu ikili.</li>
+            <li><b>VRAM ve Soğutma:</b> Uzun oyun ve render oturumlarında yüksek performans.</li>
+          </ul>
         </div>
-
-    </div>
-
-</nav>
-<!-- Giriş Bölümü (Hero) -->
-<header id="giris" class="bg-dark text-white text-center d-flex align-items-center min-vh-100">
-
-    <div class="container">
-
-        <h1 class="display-3 fw-bold">
-            Merhaba, ben Ad Soyad
-        </h1>
-
-        <p class="lead mb-4">
-            Web tasarımına yeni başlayan bir öğrenci
-        </p>
-
-        <a href="#projeler" class="btn btn-light btn-lg me-2">
-            Projelerime Bak
-        </a>
-
-        <a href="#iletisim" class="btn btn-outline-light btn-lg">
-            İletişim
-        </a>
-
-    </div>
-
-</header>
-<!-- GİRİŞ BÖLÜMÜ (HERO) -->
-<header id="giris" class="bg-primary text-white text-center d-flex align-items-center min-vh-100">
-
-    <div class="container">
-
-        <!-- Ana Başlık -->
-        <h1 class="display-3 fw-bold">
-            Merhaba, ben Ad Soyad
-        </h1>
-
-        <!-- Tanıtım Yazısı -->
-        <p class="lead mb-4">
-            Web tasarımına yeni başlayan bir öğrenci
-        </p>
-
-        <!-- Projeler Butonu -->
-        <a href="#projeler" class="btn btn-light btn-lg me-2">
-            Projelerime Bak
-        </a>
-
-        <!-- İletişim Butonu -->
-        <a href="#iletisim" class="btn btn-outline-light btn-lg">
-            İletişim
-        </a>
-
-    </div>
-
-</header>
-<!-- YETENEKLER BÖLÜMÜ -->
-<section id="yetenekler" class="py-5 bg-light">
-
-    <div class="container">
-
-        <!-- Bölüm Başlığı -->
-        <h2 class="text-center mb-5">Yetenekler</h2>
-
-        <div class="row justify-content-center">
-
-            <div class="col-lg-8">
-
-                <!-- HTML -->
-                <p class="mb-1">HTML</p>
-
-                <div class="progress mb-3"
-                     role="progressbar"
-                     aria-label="HTML"
-                     aria-valuenow="90"
-                     aria-valuemin="0"
-                     aria-valuemax="100">
-
-                    <div class="progress-bar" style="width: 90%">
-                        90%
-                    </div>
-
-                </div>
-
-                <!-- CSS -->
-                <p class="mb-1">CSS</p>
-
-                <div class="progress mb-3"
-                     role="progressbar"
-                     aria-label="CSS"
-                     aria-valuenow="75"
-                     aria-valuemin="0"
-                     aria-valuemax="100">
-
-                    <div class="progress-bar bg-success" style="width: 75%">
-                        75%
-                    </div>
-
-                </div>
-
-                <!-- Bootstrap -->
-                <p class="mb-1">Bootstrap</p>
-
-                <div class="progress mb-4"
-                     role="progressbar"
-                     aria-label="Bootstrap"
-                     aria-valuenow="60"
-                     aria-valuemin="0"
-                     aria-valuemax="100">
-
-                    <div class="progress-bar bg-warning text-dark" style="width: 60%">
-                        60%
-                    </div>
-
-                </div>
-
-                <!-- Yetenek Rozetleri -->
-                <div class="mt-3">
-
-                    <span class="badge text-bg-primary">Git</span>
-
-                    <span class="badge text-bg-secondary">VS Code</span>
-
-                    <span class="badge text-bg-success">Responsive</span>
-
-                    <span class="badge text-bg-info">Figma</span>
-
-                </div>
-
-            </div>
-
+      `,
+      modeller: `
+        ${ortakStil}
+        <h2>Öne Çıkan Fiyat / Performans Modelleri</h2>
+        <p>Trendyol ve Hepsiburada üzerinde incelenen güncel oyun bilgisayarı adayları:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Ekran</th>
+              <th>Öne Çıkan Özellik</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Game Garaj Slayer R9M XL-5060 C2</b></td>
+              <td>QHD+ (2560×1600) · %100 DCI-P3</td>
+              <td>Dengeli fiyat/performans, yüksek renk doğruluğu</td>
+            </tr>
+            <tr>
+              <td><b>Game Garaj Slayer X7T XL-5070</b></td>
+              <td>QHD+ (2560×1600) · %100 DCI-P3</td>
+              <td>5070 serisi ekran kartı ile yüksek FPS</td>
+            </tr>
+            <tr>
+              <td><b>Game Garaj Slayer R9T XL-5070</b></td>
+              <td>QHD+ (2560×1600) · %100 DCI-P3</td>
+              <td>Güçlü işlemci + 5070 kombinasyonu, render uyumlu</td>
+            </tr>
+            <tr>
+              <td><b>Acer Nitro 18 Serisi</b></td>
+              <td>Geniş 18" Panel</td>
+              <td>Büyük ekran ve ferah soğutma alanı</td>
+            </tr>
+          </tbody>
+        </table>
+      `,
+      ekran: `
+        ${ortakStil}
+        <h2>Ekran ve Donanım Seçim Rehberi</h2>
+        <div class="kutu">
+          <h3>%100 DCI-P3 Neden Önemli?</h3>
+          <p>Standart sRGB panellere göre daha geniş ve canlı bir renk yelpazesi sunar. Hem oyunlarda hem de video kurgu / dijital çizim işlerinde renkler daha doğru görünür.</p>
         </div>
-
-    </div>
-
-</section>
-<!-- PROJELER BÖLÜMÜ -->
-<section id="projeler" class="py-5">
-
-    <div class="container">
-
-        <!-- Bölüm Başlığı -->
-        <h2 class="text-center mb-5">Projelerim</h2>
-
-        <!-- Proje Kartları -->
-        <div class="row row-cols-1 row-cols-md-3 g-4">
-
-            <!-- PROJE 1 -->
-            <div class="col">
-
-                <div class="card h-100 shadow-sm">
-
-                    <div class="bg-primary-subtle text-primary text-center py-5">
-                        <i class="bi bi-code-slash fs-1"></i>
-                    </div>
-
-                    <div class="card-body">
-
-                        <h3 class="card-title h5">Proje 1</h3>
-
-                        <p class="card-text">
-                            Web tasarımı kullanılarak hazırlanmış kişisel bir web sitesi.
-                        </p>
-
-                    </div>
-
-                    <div class="card-footer bg-transparent border-0 pb-3">
-
-                        <a href="#" class="btn btn-primary btn-sm">
-                            Detay
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- PROJE 2 -->
-            <div class="col">
-
-                <div class="card h-100 shadow-sm">
-
-                    <div class="bg-success-subtle text-success text-center py-5">
-                        <i class="bi bi-laptop fs-1"></i>
-                    </div>
-
-                    <div class="card-body">
-
-                        <h3 class="card-title h5">Proje 2</h3>
-
-                        <p class="card-text">
-                            HTML ve CSS kullanılarak oluşturulmuş modern ve responsive bir tasarım.
-                        </p>
-
-                    </div>
-
-                    <div class="card-footer bg-transparent border-0 pb-3">
-
-                        <a href="#" class="btn btn-primary btn-sm">
-                            Detay
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- PROJE 3 -->
-            <div class="col">
-
-                <div class="card h-100 shadow-sm">
-
-                    <div class="bg-warning-subtle text-warning text-center py-5">
-                        <i class="bi bi-palette fs-1"></i>
-                    </div>
-
-                    <div class="card-body">
-
-                        <h3 class="card-title h5">Proje 3</h3>
-
-                        <p class="card-text">
-                            Bootstrap bileşenleriyle hazırlanmış kullanıcı dostu bir arayüz.
-                        </p>
-
-                    </div>
-
-                    <div class="card-footer bg-transparent border-0 pb-3">
-
-                        <a href="#" class="btn btn-primary btn-sm">
-                            Detay
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
+        <div class="kutu">
+          <h3>QHD+ (2560×1600) Çözünürlük</h3>
+          <p>16:10 ekran oranı sayesinde dikeyde daha fazla alan sağlar; kod yazarken, tablo incelerken ve oyun oynarken çok daha net görüntü verir.</p>
         </div>
-
-    </div>
-
-</section>
-<!-- İLETİŞİM BÖLÜMÜ -->
-<section id="iletisim" class="py-5 bg-light">
-
-    <div class="container">
-
-        <!-- Bölüm Başlığı -->
-        <h2 class="text-center mb-5">İletişim</h2>
-
-        <div class="row justify-content-center">
-
-            <div class="col-md-8 col-lg-6">
-
-                <!-- İletişim Formu -->
-                <form>
-
-                    <!-- Ad Soyad -->
-                    <div class="mb-3">
-
-                        <label for="ad" class="form-label">
-                            Ad Soyad
-                        </label>
-
-                        <input
-                            type="text"
-                            class="form-control"
-                            id="ad"
-                            placeholder="Adınız"
-                            required>
-
-                    </div>
-
-                    <!-- E-posta -->
-                    <div class="mb-3">
-
-                        <label for="eposta" class="form-label">
-                            E-posta
-                        </label>
-
-                        <input
-                            type="email"
-                            class="form-control"
-                            id="eposta"
-                            placeholder="ornek@mail.com"
-                            required>
-
-                    </div>
-
-                    <!-- Mesaj -->
-                    <div class="mb-3">
-
-                        <label for="mesaj" class="form-label">
-                            Mesajınız
-                        </label>
-
-                        <textarea
-                            class="form-control"
-                            id="mesaj"
-                            rows="4"
-                            placeholder="Mesajınızı buraya yazın..."
-                            required></textarea>
-
-                    </div>
-
-                    <!-- Kopya Gönderme Seçeneği -->
-                    <div class="form-check mb-3">
-
-                        <input
-                            class="form-check-input"
-                            type="checkbox"
-                            id="kopya">
-
-                        <label class="form-check-label" for="kopya">
-                            Mesajın bir kopyasını bana gönder
-                        </label>
-
-                    </div>
-
-                    <!-- Gönder Butonu -->
-                    <button type="submit" class="btn btn-primary w-100">
-                        Gönder
-                    </button>
-
-                </form>
-
-            </div>
-
+      `,
+      iletisim: `
+        ${ortakStil}
+        <h2>İletişim ve Ders Notları</h2>
+        <div class="kutu">
+          <p><strong>Ders:</strong> Web Tasarımı ve Programlama — Hafta 8</p>
+          <p><strong>Konu:</strong> HTML <code>&lt;iframe&gt;</code> kullanımı ve sayfa içi menü geçişleri</p>
+          <p><strong>Geliştirici:</strong> Emrecan</p>
         </div>
+      `
+    };
 
-    </div>
+    const ekran = document.getElementById('ekran');
 
-</section>
-<!-- FOOTER BÖLÜMÜ -->
-<footer class="bg-dark text-white-50 text-center py-4">
+    function sayfaAc(anahtar, buton) {
+      ekran.srcdoc = sayfalar[anahtar];
+      document.querySelectorAll('.menu button').forEach(b => b.classList.remove('aktif'));
+      if (buton) buton.classList.add('aktif');
+    }
 
-    <div class="container">
-
-        <!-- Sosyal Medya Bağlantıları -->
-        <p class="mb-2">
-
-            <!-- GitHub -->
-            <a href="#" class="text-white me-3" aria-label="GitHub">
-                <i class="bi bi-github fs-4"></i>
-            </a>
-
-            <!-- LinkedIn -->
-            <a href="#" class="text-white me-3" aria-label="LinkedIn">
-                <i class="bi bi-linkedin fs-4"></i>
-            </a>
-
-            <!-- E-posta -->
-            <a href="mailto:ornek@mail.com" class="text-white" aria-label="E-posta">
-                <i class="bi bi-envelope-fill fs-4"></i>
-            </a>
-
-        </p>
-
-        <!-- Telif Hakkı -->
-        <small>
-            &copy; 2026 Ad Soyad. Tüm hakları saklıdır.
-        </small>
-
-    </div>
-
-</footer>
-
-
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    // Açılışta Ana Sayfa yüklensin
+    sayfaAc('anasayfa', document.querySelector('.menu button'));
+  </script>
 
 </body>
-
 </html>
