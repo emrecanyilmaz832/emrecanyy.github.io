@@ -117,4 +117,646 @@
       padding: 4px 12px;
       border-radius: 999px;
       font-weight: 700;
-      margin-bottom
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.08rem;
+      max-width: 680px;
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary, .btn-outline {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: 10px;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1120;
+    }
+
+    .btn-outline {
+      background: rgba(19, 28, 49, 0.85);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-primary:hover, .btn-outline:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Genel Bölüm Yapısı */
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    section {
+      padding-top: 64px;
+      scroll-margin-top: 60px;
+    }
+
+    .section-header {
+      border-left: 4px solid var(--accent);
+      padding-left: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+
+    .section-header h2 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* Hikaye Alanı */
+    .lore-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+    }
+
+    .lore-card h3 {
+      color: var(--accent);
+      font-size: 1.25rem;
+      margin: 24px 0 10px;
+    }
+
+    .lore-card h3:first-child {
+      margin-top: 0;
+    }
+
+    .lore-card p {
+      color: #cbd5e1;
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    .lore-quote {
+      border-left: 3px solid var(--accent);
+      padding: 12px 18px;
+      margin: 20px 0;
+      background: var(--accent-soft);
+      border-radius: 0 10px 10px 0;
+      font-style: italic;
+      color: #f8fafc;
+    }
+
+    /* Hızlı Yetenek Atlama Barı */
+    .skill-jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .skill-jump a {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+    .skill-jump a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Yetenek Kartları */
+    .skills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .skill-card {
+      display: flex;
+      gap: 22px;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      scroll-margin-top: 84px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent);
+      background: var(--card-hover);
+    }
+
+    .skill-icon {
+      width: 78px;
+      height: 78px;
+      border-radius: 12px;
+      border: 2px solid var(--accent);
+      flex-shrink: 0;
+      object-fit: cover;
+      background: #0a0f1d;
+    }
+
+    .skill-info {
+      flex: 1;
+    }
+
+    .skill-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .key-badge {
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+
+    .skill-header h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .skill-info p {
+      color: var(--muted);
+      font-size: 0.97rem;
+      margin-bottom: 10px;
+    }
+
+    .skill-tip {
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      background: rgba(11, 17, 32, 0.55);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    /* Bölüm İçi Geçiş Linkleri */
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .section-nav a {
+      text-decoration: none;
+      color: var(--accent);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .section-nav a:hover {
+      border-color: var(--accent);
+    }
+
+    /* Galeri */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .photo-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-caption {
+      padding: 12px 16px;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .icons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+    }
+
+    .icon-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .icon-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .icon-card img {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      border: 2px solid var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .icon-card span {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 20px 50px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Sağ Alt Yukarı Çık Butonu */
+    .to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--accent);
+      color: #0b1120;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 10px 14px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      z-index: 90;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 9, 18, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 24px;
+      z-index: 999;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92%;
+      max-height: 80vh;
+      border-radius: 12px;
+      border: 2px solid var(--accent);
+      object-fit: contain;
+    }
+
+    .lightbox p {
+      margin-top: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .lightbox .close-hint {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      h1 { font-size: 2.2rem; }
+      .hero { min-height: 340px; }
+      .lore-card { padding: 20px; }
+      .skill-card { flex-direction: column; gap: 14px; }
+    }
+  </style>
+</head>
+<body id="ust">
+
+  <!-- Her yerden her yere hızlı atlama menüsü -->
+  <nav class="sticky-nav">
+    <div class="nav-inner">
+      <a href="#ust" class="nav-brand">ORNN · DAĞIN KALBİ</a>
+      <div class="nav-links">
+        <a href="#hikaye">Hikaye</a>
+        <a href="#yetenekler">Yetenekler</a>
+        <a href="#fotograflar">Fotoğraflar</a>
+        <a href="../../index.html">← Ana Portföy</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Splash Art Giriş -->
+  <header class="hero">
+    <div class="hero-content">
+      <span class="badge">Hafta 4 · Linkler ve Tek Sayfa Rehber</span>
+      <h1>Ornn</h1>
+      <p>Freljord'un yarı tanrı demircisi, Ocak Kanı'nın ustası ve Dağın Kalbi'nin koruyucusu. Aşağıdaki butonlardan hikayesine, yeteneklerine veya fotoğraf galerisine anında atlayabilirsin.</p>
+      <div class="hero-actions">
+        <a href="#hikaye" class="btn-primary">Hikayesini Oku ↓</a>
+        <a href="#yetenekler" class="btn-outline">Yeteneklere Git</a>
+        <a href="#fotograflar" class="btn-outline">Fotoğraflara Git</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 1. BÖLÜM: HİKAYE -->
+    <section id="hikaye">
+      <div class="section-header">
+        <span class="section-tag">Bölüm 01</span>
+        <h2>Ornn'un Hikayesi</h2>
+      </div>
+
+      <div class="lore-card">
+        <h3>Dağın Kalbi ve Yalnızlık</h3>
+        <p>Ornn, Freljord'un kadim ruh-tanrılarından biridir ve demircilikle zanaatkârlığın tartışmasız ustasıdır. Kardeşleri olan vahşi Volibear ve buz gibi soğuk Anivia'nın aksine Ornn hiçbir zaman insanlardan övgü, tapınma ya da kurban istemedi. O, Freljord'un sönmüş dev bir yanardağının derinliklerindeki mağaralarda, yani <strong>Dağın Kalbi</strong> adı verilen ocağında tek başına çalışmayı seçti. Efsanelere göre Freljord'un ilk dağlarını, vadilerini ve nehir yataklarını şekillendiren kişi de bizzat odur.</p>
+
+        <div class="lore-quote">
+          "İnsanlar bana bir çekiç verdiğinde, onunla evler ve köprüler yapmalarını umdum. Onlar ise silah yapıp birbirlerini öldürmeyi seçti."
+        </div>
+
+        <h3>Ocak Kanı ve Kardeşi Volibear ile Savaş</h3>
+        <p>Zamanla Ornn'un ustalığına hayran kalan bir grup insan dağın eteklerine yerleşti ve kendilerine <strong>Ocak Kanı</strong> adını verdi. Ornn onlara doğrudan emir vermese de onlar ustalarından görerek dayanıklı baltalar, zırhlar, binalar ve köprüler yapmayı öğrendiler. Freljord'un en güzel ve sağlam şehri olan Ocak-Yurdu böyle kuruldu.</p>
+        <p>Ancak Ornn'un kardeşi Volibear, insanların bu kadar rahat ve medeni yaşamasından nefret ediyordu. Volibear, insanların eski vahşi ve kanlı günlere dönmesini istiyordu. Kardeşine gelip kendi takipçileri için silah dövmesini emretti. Ornn bunu sert bir şekilde reddedince iki yarı tanrı arasında gökyüzünü yaran korkunç bir savaş koptu. Çarpışma günlerce sürdü; yıldırımlar ve lavlar çarpıştı. Savaşın sonunda nehirler kaynadı, dağlar yarıldı ve Ornn'un çok sevdiği Ocak Kanı halkı bu yıkımın ortasında yok oldu.</p>
+
+        <h3>Kayıp, Öfke ve Yeniden Bekleyiş</h3>
+        <p>Halkının küllerini gören Ornn, derin bir kedere ve sessizliğe gömülerek insanlardan tamamen uzaklaştı. Yüzyıllar boyunca yalnızca kendi ocağının ateşiyle baş başa kaldı. Freljord'daki insanlar zamanla onun gerçek adını unuttu ve onu yalnızca kamp ateşi başlarında anlatılan masallarda hatırladı.</p>
+        <p>Bugün bile Ornn hâlâ Dağın Kalbi'nin derinliklerinde çalışmaya devam ediyor. Çünkü Freljord'da kadim bir kötülüğün uyandığını, Hiçlik'in ve Buzdoğumlu büyülerin dünyayı tehdit ettiğini hissediyor. Büyük savaş geldiğinde dünyanın yeniden şekilleneceği gün için en kusursuz silahları ve zırhları hazırlıyor.</p>
+      </div>
+
+      <div class="section-nav">
+        <a href="#yetenekler">↓ Yeteneklere Geç</a>
+        <a href="#fotograflar">↓ Fotoğraflara Geç</a>
+        <a href="#ust">↑ En Üste Dön</a>
+      </div>
+    </section>
+
+    <!-- 2. BÖLÜM: YETENEKLER -->
+    <section id="yetenekler">
+      <div class="section-header">
+        <span class="section-tag">Bölüm 02</span>
+        <h2>Yetenekler (Skills)</h2>
+      </div>
+
+      <!-- Yetenek içi hızlı linkler -->
+      <div class="skill-jump">
+        <a href="#pasif">Pasif: Yaşayan Ocak</a>
+        <a href="#q">Q: Volkanik Patlama</a>
+        <a href="#w">W: Harlı Soluk</a>
+        <a href="#e">E: Kavurucu Hücum</a>
+        <a href="#r">R: Ocak Tanrısı'nın Çağrısı</a>
+      </div>
+
+      <div class="skills-list">
+
+        <article class="skill-card" id="pasif">
+          <img class="skill-icon" src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/passive/OrnnP.png" alt="Yaşayan Ocak" />
+          <div class="skill-info">
+            <div class="skill-header">
+              <span class="key-badge">PASİF</span>
+              <h3>Yaşayan Ocak</h3>
+            </div>
+            <p>Ornn, altını yettiği sürece üsse dönmeden haritanın herhangi bir noktasında kendi eşyalarını işleyebilir (can/mana yenileyen iksir ve totemler hariç). Bu sayede koridorda rakiplerine göre çok daha uzun süre kalarak seviye ve deneyim avantajı kazanır.</p>
+            <p>Ayrıca Ornn eşyalardan ekstra zırh, büyü direnci ve can kazanır. 13. seviyeye ulaştığında kendi ihtişamlı/uygun eşyasını şahesere dönüştürür; 14. seviyeden itibaren ise her seviyede bir takım arkadaşının eşyasını ücretsiz olarak güçlendirebilir.</p>
+            <div class="skill-tip"><strong>İpucu:</strong> Koridorda düşmanı ittiğinde hemen çalıya çekilip eşya döverek üsse gitme zamanından tasarruf et.</div>
+          </div>
+        </article>
+
+        <article class="skill-card" id="q">
+          <img class="skill-icon" src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/spell/OrnnQ.png" alt="Volkanik Patlama" />
+          <div class="skill-info">
+            <div class="skill-header">
+              <span class="key-badge">Q</span>
+              <h3>Volkanik Patlama</h3>
+            </div>
+            <p>Ornn çekicini yere vurarak ileri doğru bir çatlak açar. Bu çatlak geçtiği tüm rakiplere fiziksel hasar verir ve onları kısa süreliğine yavaşlatır. Çatlak bir rakip şampiyona çarptığında durur ve kısa bir gecikmenin ardından ucunda küçük bir lav sütunu yükselir.</p>
+            <p>Bu lav sütunu normal bir duvar gibi davranır; yani hem rakiplerin yolunu keser hem de Ornn'un E yeteneğiyle çarpıp havaya savurma (knock-up) kombosu yapmasını sağlar.</p>
+            <div class="skill-tip"><strong>İpucu:</strong> Q + E kombosu için Q'yu rakibin hafifçe arkasına doğru atıp sütun yükselirken E ile üstüne atıl.</div>
+          </div>
+        </article>
+
+        <article class="skill-card" id="w">
+          <img class="skill-icon" src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/spell/OrnnW.png" alt="Harlı Soluk" />
+          <div class="skill-info">
+            <div class="skill-header">
+              <span class="key-badge">W</span>
+              <h3>Harlı Soluk</h3>
+            </div>
+            <p>Ornn kısa süreliğine <strong>durdurulamaz</strong> hale gelir ve ileri doğru alev püskürterek rakiplerin azami canlarının yüzdelik kısmına bağlı büyü hasarı verir. Alevin son dalgasına yakalanan rakipler <strong>Kavrulmuş</strong> işareti alır.</p>
+            <p>Kavrulmuş bir rakibe Ornn normal saldırı yaptığında rakip geri savrulur ve çok yüksek ek büyü hasarı alır. Aynı şekilde takım arkadaşlarının kitle kontrol yetenekleri de Kavrulmuş işaretini patlatır ve kitle kontrol süresini uzatır.</p>
+            <div class="skill-tip"><strong>İpucu:</strong> Durdurulamaz olduğun için rakiplerin sersemletme veya geri itme yeteneklerini W ile boşa çıkarabilirsin.</div>
+          </div>
+        </article>
+
+        <article class="skill-card" id="e">
+          <img class="skill-icon" src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/spell/OrnnE.png" alt="Kavurucu Hücum" />
+          <div class="skill-info">
+            <div class="skill-header">
+              <span class="key-badge">E</span>
+              <h3>Kavurucu Hücum</h3>
+            </div>
+            <p>Ornn başını öne eğerek hedef yöne doğru hızla atılır ve yoluna çıkan rakiplere fiziksel hasar verir. Eğer bu atılma sırasında bir harita duvarına, kuleye veya kendi Q yeteneğiyle oluşturduğu lav sütununa çarparsa dev bir şok dalgası oluşturur.</p>
+            <p>Şok dalgası çevredeki tüm rakiplere hasar verir ve onları havaya savurur. Ayrıca bu çarpışma rakiplerin oluşturduğu duvarları (örneğin Jarvan IV'ün ultisi veya Anivia'nın duvarı gibi) anında parçalar.</p>
+            <div class="skill-tip"><strong>İpucu:</strong> Kaçmak için de kullanabilirsin ama asıl gücü duvar diplerindeki takım savaşlarında birden fazla rakibi havaya savurmaktır.</div>
+          </div>
+        </article>
+
+        <article class="skill-card" id="r">
+          <img class="skill-icon" src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/spell/OrnnR.png" alt="Ocak Tanrısı'nın Çağrısı" />
+          <div class="skill-info">
+            <div class="skill-header">
+              <span class="key-badge">R</span>
+              <h3>Ocak Tanrısı'nın Çağrısı</h3>
+            </div>
+            <p>Ornn dev bir boynuz üfler ve uzaktaki hedef yönden kendisine doğru koşan devasa bir lav elementali çağırır. Elemental geçtiği rakiplere hasar verir, onları yavaşlatır ve <strong>Kavrulmuş</strong> yapar.</p>
+            <p>Elemental Ornn'un yanına ulaştığında yeteneği tekrar kullanarak (R2) ona kafa atabilir ve elementali istediğin yöne doğru geri gönderebilirsin. Geri dönen elemental yolundaki tüm rakipleri havaya savurur ve tekrar Kavrulmuş işareti bırakır.</p>
+            <div class="skill-tip"><strong>İpucu:</strong> R'nin ikinci vuruşunu kaçırmamak için elementalin sana tam yaklaşmasını bekle; çok erken veya geç basarsan kafa atamazsın.</div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="section-nav">
+        <a href="#hikaye">↑ Hikayeye Dön</a>
+        <a href="#fotograflar">↓ Fotoğraflara Geç</a>
+        <a href="#ust">↑ En Üste Dön</a>
+      </div>
+    </section>
+
+    <!-- 3. BÖLÜM: FOTOĞRAFLAR -->
+    <section id="fotograflar">
+      <div class="section-header">
+        <span class="section-tag">Bölüm 03</span>
+        <h2>Fotoğraflar ve Kostüm Galerisi</h2>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="photo-card" onclick="openLightbox(this)">
+          <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ornn_0.jpg" alt="Klasik Ornn — Dağın Kalbi" />
+          <div class="photo-caption">Klasik Ornn — Dağın Kalbi</div>
+        </div>
+
+        <div class="photo-card" onclick="openLightbox(this)">
+          <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ornn_1.jpg" alt="Gök Gürültüsü Lordu Ornn" />
+          <div class="photo-caption">Gök Gürültüsü Lordu Ornn</div>
+        </div>
+
+        <div class="photo-card" onclick="openLightbox(this)">
+          <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ornn_2.jpg" alt="Orman Ruhu (Elderwood) Ornn" />
+          <div class="photo-caption">Orman Ruhu (Elderwood) Ornn</div>
+        </div>
+
+        <div class="photo-card" onclick="openLightbox(this)">
+          <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ornn_11.jpg" alt="Uzay Ritim (Space Groove) Ornn" />
+          <div class="photo-caption">Uzay Ritim (Space Groove) Ornn</div>
+        </div>
+      </div>
+
+      <div class="icons-grid">
+        <div class="icon-card" onclick="openLightbox(this)">
+          <img src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/passive/OrnnP.png" alt="Pasif: Yaşayan Ocak" />
+          <span>Pasif: Yaşayan Ocak</span>
+        </div>
+
+        <div class="icon-card" onclick="openLightbox(this)">
+          <img src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/spell/OrnnQ.png" alt="Q: Volkanik Patlama" />
+          <span>Q: Volkanik Patlama</span>
+        </div>
+
+        <div class="icon-card" onclick="openLightbox(this)">
+          <img src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/spell/OrnnW.png" alt="W: Harlı Soluk" />
+          <span>W: Harlı Soluk</span>
+        </div>
+
+        <div class="icon-card" onclick="openLightbox(this)">
+          <img src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/spell/OrnnE.png" alt="E: Kavurucu Hücum" />
+          <span>E: Kavurucu Hücum</span>
+        </div>
+
+        <div class="icon-card" onclick="openLightbox(this)">
+          <img src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/spell/OrnnR.png" alt="R: Ocak Tanrısı'nın Çağrısı" />
+          <span>R: Ocak Tanrısı'nın Çağrısı</span>
+        </div>
+      </div>
+
+      <div class="section-nav">
+        <a href="#hikaye">↑ Hikayeye Dön</a>
+        <a href="#yetenekler">↑ Yeteneklere Dön</a>
+        <a href="#ust">↑ En Üste Dön</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <a href="../../index.html">← Ana Portföye Dön</a>
+    <a href="https://www.leagueoflegends.com/tr-tr/champions/ornn/" target="_blank" rel="noopener">Resmi League of Legends Ornn Sayfası ↗</a>
+  </footer>
+
+  <!-- Sabit Yukarı Çık Butonu -->
+  <a href="#ust" class="to-top">↑ Yukarı</a>
+
+  <!-- Tam Ekran Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="" />
+    <p id="lightbox-caption"></p>
+    <span class="close-hint">Kapatmak için herhangi bir yere tıkla</span>
+  </div>
+
+  <script>
+    function openLightbox(card) {
+      const img = card.querySelector('img');
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox-caption').textContent = img.alt;
+      document.getElementById('lightbox').classList.add('active');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+  </script>
+
+</body>
+</html>
