@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ornn — Yetenek Rehberi | Hafta 4</title>
+  <title>Ornn — Hikaye, Yetenekler ve Galeri | Hafta 4</title>
   <style>
     :root {
       --bg: #0b1120;
+      --bg-alt: #0f172a;
       --card: #131c31;
       --card-hover: #192540;
       --border: #243252;
@@ -22,32 +23,87 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.65;
-      padding-bottom: 70px;
+      line-height: 1.75;
     }
 
-    /* Üst Splash Art Hero Bölümü */
+    /* Sabit Üst Hızlı Atlama Menüsü */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      transition: all 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Hero Bölümü */
     .hero {
       position: relative;
       width: 100%;
-      min-height: 380px;
+      min-height: 430px;
       display: flex;
       align-items: flex-end;
       background:
-        linear-gradient(to top, var(--bg) 5%, rgba(11, 17, 32, 0.55) 55%, rgba(11, 17, 32, 0.35) 100%),
+        linear-gradient(to top, var(--bg) 6%, rgba(11, 17, 32, 0.55) 55%, rgba(11, 17, 32, 0.35) 100%),
         url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ornn_0.jpg') center top / cover no-repeat;
       border-bottom: 2px solid var(--accent);
     }
 
     .hero-content {
-      max-width: 960px;
+      max-width: 1040px;
       width: 100%;
       margin: 0 auto;
-      padding: 40px 20px 32px;
+      padding: 40px 20px 38px;
     }
 
     .badge {
@@ -56,250 +112,9 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--accent);
-      background: rgba(11, 17, 32, 0.75);
+      background: rgba(11, 17, 32, 0.82);
       border: 1px solid var(--accent);
       padding: 4px 12px;
       border-radius: 999px;
       font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    h1 {
-      font-size: 2.6rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-
-    .hero p {
-      color: #cbd5e1;
-      font-size: 1.05rem;
-      max-width: 640px;
-    }
-
-    /* Hızlı Yetenek Linkleri Menüsü */
-    .quick-nav {
-      max-width: 960px;
-      margin: 24px auto 0;
-      padding: 0 20px;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .quick-nav a {
-      text-decoration: none;
-      color: var(--text);
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 8px 16px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: all 0.18s ease;
-    }
-
-    .quick-nav a:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    /* Yetenek Kartları */
-    .container {
-      max-width: 960px;
-      margin: 28px auto 0;
-      padding: 0 20px;
-    }
-
-    .section-title {
-      font-size: 1.4rem;
-      font-weight: 700;
-      border-left: 4px solid var(--accent);
-      padding-left: 14px;
-      margin-bottom: 20px;
-    }
-
-    .skills-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .skill-card {
-      display: flex;
-      gap: 20px;
-      align-items: flex-start;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      scroll-margin-top: 20px;
-      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
-    }
-
-    .skill-card:hover {
-      border-color: var(--accent);
-      background: var(--card-hover);
-      transform: translateX(4px);
-    }
-
-    .skill-icon {
-      width: 72px;
-      height: 72px;
-      border-radius: 12px;
-      border: 2px solid var(--accent);
-      flex-shrink: 0;
-      object-fit: cover;
-      background: #0a0f1d;
-    }
-
-    .skill-info {
-      flex: 1;
-    }
-
-    .skill-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-
-    .key-badge {
-      font-family: Consolas, Monaco, monospace;
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(249, 115, 22, 0.35);
-      padding: 2px 10px;
-      border-radius: 6px;
-    }
-
-    .skill-header h3 {
-      font-size: 1.2rem;
-      font-weight: 700;
-    }
-
-    .skill-info p {
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
-    .footer-links {
-      margin-top: 38px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .back-link {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
-    .back-link:hover {
-      text-decoration: underline;
-    }
-
-    @media (max-width: 600px) {
-      .hero { min-height: 280px; }
-      h1 { font-size: 2rem; }
-      .skill-card { flex-direction: column; gap: 14px; }
-      .skill-icon { width: 64px; height: 64px; }
-    }
-  </style>
-</head>
-<body>
-
-  <header class="hero">
-    <div class="hero-content">
-      <span class="badge">Hafta 4 · Linkler ve Görseller</span>
-      <h1>Ornn</h1>
-      <p>Dağın Kalbi — Freljord'un yarı tanrı demircisi. Aşağıdaki hızlı bağlantılardan istediğin yeteneğe atlayabilir ve açıklamalarını inceleyebilirsin.</p>
-    </div>
-  </header>
-
-  <nav class="quick-nav">
-    <a href="#pasif">Pasif: Yaşayan Ocak</a>
-    <a href="#q">Q: Volkanik Patlama</a>
-    <a href="#w">W: Harlı Soluk</a>
-    <a href="#e">E: Kavurucu Hücum</a>
-    <a href="#r">R: Ocak Tanrısı'nın Çağrısı</a>
-  </nav>
-
-  <main class="container">
-    <h2 class="section-title">Yetenekler (Skills)</h2>
-
-    <div class="skills-list">
-
-      <article class="skill-card" id="pasif">
-        <img class="skill-icon" src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/passive/OrnnP.png" alt="Yaşayan Ocak" />
-        <div class="skill-info">
-          <div class="skill-header">
-            <span class="key-badge">PASİF</span>
-            <h3>Yaşayan Ocak</h3>
-          </div>
-          <p>Ornn, üsse dönmesine gerek kalmadan haritanın herhangi bir yerinde kendi kendine eşya işleyebilir. Ayrıca ilerleyen seviyelerde hem kendi hem de takım arkadaşlarının eşyalarını daha güçlü şaheserlere yükseltebilir.</p>
-        </div>
-      </article>
-
-      <article class="skill-card" id="q">
-        <img class="skill-icon" src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/spell/OrnnQ.png" alt="Volkanik Patlama" />
-        <div class="skill-info">
-          <div class="skill-header">
-            <span class="key-badge">Q</span>
-            <h3>Volkanik Patlama</h3>
-          </div>
-          <p>Ornn yere şiddetle vurarak fiziksel hasar veren ve rakipleri yavaşlatan bir çatlak oluşturur. Kısa bir gecikmenin ardından çatlağın ucunda küçük bir lav sütunu yükselir.</p>
-        </div>
-      </article>
-
-      <article class="skill-card" id="w">
-        <img class="skill-icon" src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/spell/OrnnW.png" alt="Harlı Soluk" />
-        <div class="skill-info">
-          <div class="skill-header">
-            <span class="key-badge">W</span>
-            <h3>Harlı Soluk</h3>
-          </div>
-          <p>Ornn durdurulamaz hale gelir ve önüne doğru alev püskürterek büyü hasarı verir. Alevin son dalgasından etkilenen rakipler <strong>Kavrulmuş</strong> olur; Ornn'un bu rakiplere vurması ekstra hasar ve geri savurma sağlar.</p>
-        </div>
-      </article>
-
-      <article class="skill-card" id="e">
-        <img class="skill-icon" src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/spell/OrnnE.png" alt="Kavurucu Hücum" />
-        <div class="skill-info">
-          <div class="skill-header">
-            <span class="key-badge">E</span>
-            <h3>Kavurucu Hücum</h3>
-          </div>
-          <p>Ornn ileri atılarak yolundaki rakiplere hasar verir. Atılma sırasında bir duvara veya kendi oluşturduğu lav sütununa çarparsa şok dalgası yaratır ve yakındaki rakipleri havaya savurur.</p>
-        </div>
-      </article>
-
-      <article class="skill-card" id="r">
-        <img class="skill-icon" src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/spell/OrnnR.png" alt="Ocak Tanrısı'nın Çağrısı" />
-        <div class="skill-info">
-          <div class="skill-header">
-            <span class="key-badge">R</span>
-            <h3>Ocak Tanrısı'nın Çağrısı</h3>
-          </div>
-          <p>Ornn, hedef yönden kendisine doğru koşan dev bir lav elementali çağırır. Yetenek tekrar kullanıldığında Ornn elementale kafa atarak onu geri gönderir ve yolundaki rakipleri havaya savurup Kavrulmuş hale getirir.</p>
-        </div>
-      </article>
-
-    </div>
-
-    <div class="footer-links">
-      <a class="back-link" href="../../index.html">← Ana Portföye Dön</a>
-      <a class="back-link" href="https://www.leagueoflegends.com/tr-tr/champions/ornn/" target="_blank" rel="noopener">Resmi Ornn Sayfası ↗</a>
-    </div>
-  </main>
-
-</body>
-</html>
+      margin-bottom
